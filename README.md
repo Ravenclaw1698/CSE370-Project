@@ -8,6 +8,10 @@
 | 2 | **Lagno** | **2.** Peer Lending Groups & Co-Guarantors<br>**3.** Loan Approval & Installment Schedule<br>**4.** Installment Payments & Late Fines<br>**5.** Mandatory Micro-Savings & Balance Locking | `LENDING_GROUP`, `LOAN`, `LOAN_GUARANTOR`, `INSTALLMENT`, `SAVINGS_ACCOUNT`, `SAVINGS_TRANSACTION` |
 | 3 | **Jim** | **7.** Skill-Matched Jobs & Seat Limits<br>**8.** Interview & Hiring Pipeline<br>**9.** Salary-Linked Loan Repayment & Savings | `JOB_POSTING`, `JOB_SKILL`, `APPLICATION`, `PAYROLL_DISBURSEMENT` |
 
+## Git Clone:
+1. Drive C: --> xampp --> htdocs --> git clone https://github.com/Ravenclaw1698/CSE370-Project.git
+
+
 ## Database Setup (XAMPP / phpMyAdmin)
 
 1. Start **Apache** and **MySQL** in XAMPP Control Panel.
