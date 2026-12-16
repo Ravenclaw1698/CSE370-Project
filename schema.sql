@@ -1,0 +1,278 @@
+CREATE DATABASE IF NOT EXISTS microfinance_system;
+USE microfinance_system;
+
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS
+    PAYROLL_DISBURSEMENT,
+    APPLICATION,
+    JOB_SKILL,
+    JOB_POSTING,
+    BENEFICIARY_SKILL,
+    SKILL,
+    SAVINGS_TRANSACTION,
+    SAVINGS_ACCOUNT,
+    INSTALLMENT,
+    LOAN_GUARANTOR,
+    LOAN,
+    BRANCH_EXPENSE,
+    EMPLOYER,
+    BENEFICIARY,
+    LENDING_GROUP,
+    FIELD_OFFICER,
+    BRANCH_ADMIN,
+    BRANCH,
+    USER_PHONE,
+    `USER`;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- 1. USER
+CREATE TABLE `USER` (
+    UserID INT AUTO_INCREMENT PRIMARY KEY,
+    FirstName VARCHAR(50) NOT NULL,
+    LastName VARCHAR(50) NOT NULL,
+    Email VARCHAR(100) NOT NULL UNIQUE,
+    Password VARCHAR(255) NOT NULL,
+    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- 2. USER_PHONE
+CREATE TABLE USER_PHONE (
+    UserID INT NOT NULL,
+    Phone VARCHAR(20) NOT NULL,
+    PRIMARY KEY (UserID, Phone),
+    FOREIGN KEY (UserID) REFERENCES `USER`(UserID) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 3. BRANCH
+CREATE TABLE BRANCH (
+    BranchID INT AUTO_INCREMENT PRIMARY KEY,
+    Branch_Name VARCHAR(100) NOT NULL,
+    District VARCHAR(100) NOT NULL,
+    AvailableFund DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+    CHECK (AvailableFund >= 0)
+) ENGINE=InnoDB;
+
+-- 4. BRANCH_ADMIN
+CREATE TABLE BRANCH_ADMIN (
+    UserID INT PRIMARY KEY,
+    BranchID INT NOT NULL UNIQUE,
+    AdminCode VARCHAR(30) NOT NULL UNIQUE,
+    AppointedDate DATE NOT NULL,
+    FOREIGN KEY (UserID) REFERENCES `USER`(UserID) ON DELETE CASCADE,
+    FOREIGN KEY (BranchID) REFERENCES BRANCH(BranchID)
+) ENGINE=InnoDB;
+
+-- 5. FIELD_OFFICER
+CREATE TABLE FIELD_OFFICER (
+    UserID INT PRIMARY KEY,
+    BranchID INT NOT NULL,
+    OfficerCode VARCHAR(30) NOT NULL UNIQUE,
+    AssignedZone VARCHAR(100) NOT NULL,
+    FOREIGN KEY (UserID) REFERENCES `USER`(UserID) ON DELETE CASCADE,
+    FOREIGN KEY (BranchID) REFERENCES BRANCH(BranchID)
+) ENGINE=InnoDB;
+
+-- 6. LENDING_GROUP (created before BENEFICIARY due to FK)
+CREATE TABLE LENDING_GROUP (
+    GroupID INT AUTO_INCREMENT PRIMARY KEY,
+    BranchID INT NOT NULL,
+    GroupName VARCHAR(100) NOT NULL,
+    FormedDate DATE NOT NULL,
+    Group_Status ENUM('Active', 'Inactive', 'Suspended') NOT NULL DEFAULT 'Active',
+    FOREIGN KEY (BranchID) REFERENCES BRANCH(BranchID)
+) ENGINE=InnoDB;
+
+-- 7. BENEFICIARY
+CREATE TABLE BENEFICIARY (
+    UserID INT PRIMARY KEY,
+    BranchID INT NOT NULL,
+    GroupID INT NULL,
+    VerifiedBy_OfficerID INT NULL,
+    NID VARCHAR(30) NOT NULL UNIQUE,
+    DateOfBirth DATE NOT NULL,
+    Household_Income DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    KYC_Status ENUM('Pending', 'Verified', 'Rejected') NOT NULL DEFAULT 'Pending',
+    KYC_Verified_Date DATE NULL,
+    JoinedDate DATE NULL,
+    FOREIGN KEY (UserID) REFERENCES `USER`(UserID) ON DELETE CASCADE,
+    FOREIGN KEY (BranchID) REFERENCES BRANCH(BranchID),
+    FOREIGN KEY (GroupID) REFERENCES LENDING_GROUP(GroupID) ON DELETE SET NULL,
+    FOREIGN KEY (VerifiedBy_OfficerID) REFERENCES FIELD_OFFICER(UserID) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- 8. EMPLOYER
+CREATE TABLE EMPLOYER (
+    UserID INT PRIMARY KEY,
+    CompanyName VARCHAR(120) NOT NULL,
+    Trade_License VARCHAR(60) NOT NULL UNIQUE,
+    IndustrySector VARCHAR(80) NOT NULL,
+    Company_Address VARCHAR(255) NOT NULL,
+    FOREIGN KEY (UserID) REFERENCES `USER`(UserID) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 9. BRANCH_EXPENSE
+CREATE TABLE BRANCH_EXPENSE (
+    ExpenseID INT AUTO_INCREMENT PRIMARY KEY,
+    BranchID INT NOT NULL,
+    RecordedBy_AdminID INT NOT NULL,
+    Category VARCHAR(60) NOT NULL,
+    Amount DECIMAL(12,2) NOT NULL,
+    ExpenseDate DATE NOT NULL,
+    Description VARCHAR(255) NULL,
+    CHECK (Amount > 0),
+    FOREIGN KEY (BranchID) REFERENCES BRANCH(BranchID),
+    FOREIGN KEY (RecordedBy_AdminID) REFERENCES BRANCH_ADMIN(UserID)
+) ENGINE=InnoDB;
+
+-- 10. LOAN
+CREATE TABLE LOAN (
+    LoanID INT AUTO_INCREMENT PRIMARY KEY,
+    BeneficiaryUserID INT NOT NULL,
+    BranchID INT NOT NULL,
+    ApprovedBy_AdminID INT NULL,
+    PrincipalAmount DECIMAL(12,2) NOT NULL,
+    InterestRate DECIMAL(5,2) NOT NULL,
+    Tenure_Weeks INT NOT NULL,
+    Purpose VARCHAR(255) NOT NULL,
+    LoanStatus ENUM('Pending', 'Approved', 'Disbursed', 'Completed', 'Rejected', 'Defaulted') NOT NULL DEFAULT 'Pending',
+    AppliedDate DATE NOT NULL,
+    DisbursedDate DATE NULL,
+    CHECK (PrincipalAmount > 0),
+    CHECK (InterestRate >= 0),
+    CHECK (Tenure_Weeks > 0),
+    FOREIGN KEY (BeneficiaryUserID) REFERENCES BENEFICIARY(UserID),
+    FOREIGN KEY (BranchID) REFERENCES BRANCH(BranchID),
+    FOREIGN KEY (ApprovedBy_AdminID) REFERENCES BRANCH_ADMIN(UserID)
+) ENGINE=InnoDB;
+
+-- 11. LOAN_GUARANTOR
+CREATE TABLE LOAN_GUARANTOR (
+    LoanID INT NOT NULL,
+    Guarantor_BeneficiaryID INT NOT NULL,
+    PRIMARY KEY (LoanID, Guarantor_BeneficiaryID),
+    FOREIGN KEY (LoanID) REFERENCES LOAN(LoanID) ON DELETE CASCADE,
+    FOREIGN KEY (Guarantor_BeneficiaryID) REFERENCES BENEFICIARY(UserID)
+) ENGINE=InnoDB;
+
+-- 12. INSTALLMENT
+CREATE TABLE INSTALLMENT (
+    LoanID INT NOT NULL,
+    InstallmentNo INT NOT NULL,
+    CollectedBy_OfficerID INT NULL,
+    DueDate DATE NOT NULL,
+    PrincipalDue DECIMAL(12,2) NOT NULL,
+    InterestDue DECIMAL(12,2) NOT NULL,
+    AmountPaid DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    LatePenalty DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    Payment_Status ENUM('Pending', 'Partial', 'Paid', 'Overdue') NOT NULL DEFAULT 'Pending',
+    PaidDate DATE NULL,
+    PRIMARY KEY (LoanID, InstallmentNo),
+    FOREIGN KEY (LoanID) REFERENCES LOAN(LoanID) ON DELETE CASCADE,
+    FOREIGN KEY (CollectedBy_OfficerID) REFERENCES FIELD_OFFICER(UserID)
+) ENGINE=InnoDB;
+
+-- 13. SAVINGS_ACCOUNT
+CREATE TABLE SAVINGS_ACCOUNT (
+    AccountID INT AUTO_INCREMENT PRIMARY KEY,
+    BeneficiaryUserID INT NOT NULL UNIQUE,
+    Current_Balance DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    LockedAmount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    OpenedDate DATE NOT NULL,
+    CHECK (Current_Balance >= 0),
+    CHECK (LockedAmount >= 0 AND LockedAmount <= Current_Balance),
+    FOREIGN KEY (BeneficiaryUserID) REFERENCES BENEFICIARY(UserID) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 14. SAVINGS_TRANSACTION
+CREATE TABLE SAVINGS_TRANSACTION (
+    AccountID INT NOT NULL,
+    TXN_No INT NOT NULL,
+    TXN_Type ENUM('Deposit', 'Withdrawal', 'Salary_Credit', 'Loan_Lock', 'Loan_Unlock') NOT NULL,
+    Amount DECIMAL(12,2) NOT NULL,
+    TXN_Timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (AccountID, TXN_No),
+    CHECK (Amount > 0),
+    FOREIGN KEY (AccountID) REFERENCES SAVINGS_ACCOUNT(AccountID) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 15. SKILL
+CREATE TABLE SKILL (
+    SkillID INT AUTO_INCREMENT PRIMARY KEY,
+    SkillName VARCHAR(80) NOT NULL UNIQUE,
+    Category VARCHAR(60) NOT NULL
+) ENGINE=InnoDB;
+
+-- 16. BENEFICIARY_SKILL
+CREATE TABLE BENEFICIARY_SKILL (
+    BeneficiaryUserID INT NOT NULL,
+    SkillID INT NOT NULL,
+    AssessedBy_OfficerID INT NULL,
+    Proficiency_Level ENUM('Beginner', 'Intermediate', 'Advanced') NOT NULL,
+    VerificationStatus ENUM('Pending', 'Verified', 'Rejected') NOT NULL DEFAULT 'Pending',
+    AssessedDate DATE NULL,
+    PRIMARY KEY (BeneficiaryUserID, SkillID),
+    FOREIGN KEY (BeneficiaryUserID) REFERENCES BENEFICIARY(UserID) ON DELETE CASCADE,
+    FOREIGN KEY (SkillID) REFERENCES SKILL(SkillID),
+    FOREIGN KEY (AssessedBy_OfficerID) REFERENCES FIELD_OFFICER(UserID)
+) ENGINE=InnoDB;
+
+-- 17. JOB_POSTING
+CREATE TABLE JOB_POSTING (
+    JobID INT AUTO_INCREMENT PRIMARY KEY,
+    EmployerUserID INT NOT NULL,
+    Title VARCHAR(120) NOT NULL,
+    Salary DECIMAL(12,2) NOT NULL,
+    Vacancies INT NOT NULL,
+    HiredCount INT NOT NULL DEFAULT 0,
+    Location VARCHAR(120) NOT NULL,
+    Status ENUM('Open', 'Closed') NOT NULL DEFAULT 'Open',
+    PostedDate DATE NOT NULL,
+    CHECK (Salary > 0),
+    CHECK (Vacancies > 0),
+    CHECK (HiredCount >= 0 AND HiredCount <= Vacancies),
+    FOREIGN KEY (EmployerUserID) REFERENCES EMPLOYER(UserID)
+) ENGINE=InnoDB;
+
+-- 18. JOB_SKILL
+CREATE TABLE JOB_SKILL (
+    JobID INT NOT NULL,
+    SkillID INT NOT NULL,
+    Min_Proficiency ENUM('Beginner', 'Intermediate', 'Advanced') NOT NULL,
+    PRIMARY KEY (JobID, SkillID),
+    FOREIGN KEY (JobID) REFERENCES JOB_POSTING(JobID) ON DELETE CASCADE,
+    FOREIGN KEY (SkillID) REFERENCES SKILL(SkillID)
+) ENGINE=InnoDB;
+
+-- 19. APPLICATION
+CREATE TABLE APPLICATION (
+    BeneficiaryUserID INT NOT NULL,
+    JobID INT NOT NULL,
+    AppliedDate DATE NOT NULL,
+    StageStatus ENUM('Applied', 'Shortlisted', 'Interviewed', 'Hired', 'Rejected') NOT NULL DEFAULT 'Applied',
+    Interview_Time DATETIME NULL,
+    Interview_Score DECIMAL(5,2) NULL,
+    PRIMARY KEY (BeneficiaryUserID, JobID),
+    FOREIGN KEY (BeneficiaryUserID) REFERENCES BENEFICIARY(UserID) ON DELETE CASCADE,
+    FOREIGN KEY (JobID) REFERENCES JOB_POSTING(JobID) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 20. PAYROLL_DISBURSEMENT
+CREATE TABLE PAYROLL_DISBURSEMENT (
+    PayrollID INT AUTO_INCREMENT PRIMARY KEY,
+    EmployerUserID INT NOT NULL,
+    BeneficiaryUserID INT NOT NULL,
+    LoanID INT NULL,
+    Pay_Month VARCHAR(7) NOT NULL,
+    Gross_Salary DECIMAL(12,2) NOT NULL,
+    Loan_Deduction DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    Savings_Deduction DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    Net_Paid DECIMAL(12,2) NOT NULL,
+    DisbursedDate DATE NOT NULL,
+    CHECK (Gross_Salary > 0),
+    CHECK (Loan_Deduction >= 0 AND Savings_Deduction >= 0 AND Net_Paid >= 0),
+    FOREIGN KEY (EmployerUserID) REFERENCES EMPLOYER(UserID),
+    FOREIGN KEY (BeneficiaryUserID) REFERENCES BENEFICIARY(UserID),
+    FOREIGN KEY (LoanID) REFERENCES LOAN(LoanID)
+) ENGINE=InnoDB;
