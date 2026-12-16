@@ -7,6 +7,16 @@ $result = $conn->query("SELECT * FROM v_branch_report");
 <head><title>NGO Microfinance Portal</title></head>
 <body>
     <h1>NGO Microfinance & Employment Portal</h1>
+    <p>
+        <?php if (isset($_SESSION["user_id"])): ?>
+            Logged in as <b><?= htmlspecialchars($_SESSION["name"]) ?></b> |
+            <a href="<?= htmlspecialchars($_SESSION["role"]) ?>/dashboard.php">Go to My Dashboard</a> |
+            <a href="auth/logout.php">Logout</a>
+        <?php else: ?>
+            <a href="auth/login.php">Login</a> |
+            <a href="auth/register.php">Register</a>
+        <?php endif; ?>
+    </p>
     <h2>Live Branch Summary</h2>
     <table border="1" cellpadding="8">
         <tr>

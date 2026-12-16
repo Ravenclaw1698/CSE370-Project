@@ -14,6 +14,26 @@ $stmt->bind_param("i", $officerId);
 $stmt->execute();
 $officer = $stmt->get_result()->fetch_assoc();
 
+// ===== NEW PART 1: Handle Verify / Reject button click =====
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["beneficiary_id"], $_POST["decision"])) {
+    $beneficiaryId = (int)$_POST["beneficiary_id"];
+    $decision      = $_POST["decision"] === "Verified" ? "Verified" : "Rejected";
+
+    $upd = $conn->prepare("
+        UPDATE BENEFICIARY
+        SET KYC_Status = ?,
+            VerifiedBy_OfficerID = ?,
+            KYC_Verified_Date = CURDATE()
+        WHERE UserID = ? AND BranchID = ?
+    ");
+    $upd->bind_param("siii", $decision, $officerId, $beneficiaryId, $officer["BranchID"]);
+    $upd->execute();
+
+    header("Location: dashboard.php");
+    exit;
+}
+// ===== END NEW PART 1 =====
+
 // Pending NID verifications in this branch
 $stmt2 = $conn->prepare("
     SELECT b.UserID, u.FirstName, u.LastName, b.NID
@@ -49,7 +69,18 @@ $pendingSkills = $stmt3->get_result();
     <h2>Pending NID Verifications</h2>
     <ul>
         <?php while ($row = $pendingKyc->fetch_assoc()): ?>
-            <li><?= htmlspecialchars($row["FirstName"] . " " . $row["LastName"]) ?> — NID: <?= htmlspecialchars($row["NID"]) ?></li>
+            <!-- ===== NEW PART 2: Inline form with Verify & Reject buttons ===== -->
+            <li>
+                <?= htmlspecialchars($row["FirstName"] . " " . $row["LastName"]) ?>
+                — NID: <?= htmlspecialchars($row["NID"]) ?>
+
+                <form method="POST" style="display:inline;">
+                    <input type="hidden" name="beneficiary_id" value="<?= $row["UserID"] ?>">
+                    <button type="submit" name="decision" value="Verified">Verify</button>
+                    <button type="submit" name="decision" value="Rejected">Reject</button>
+                </form>
+            </li>
+            <!-- ===== END NEW PART 2 ===== -->
         <?php endwhile; ?>
     </ul>
 
