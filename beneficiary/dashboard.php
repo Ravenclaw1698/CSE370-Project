@@ -33,6 +33,8 @@ $jobs = $stmt3->get_result();
     <h1>Welcome, <?= htmlspecialchars($_SESSION["name"]) ?> (Beneficiary)</h1>
     <p>NID: <?= htmlspecialchars($profile["NID"]) ?> | KYC Status: <b><?= htmlspecialchars($profile["KYC_Status"]) ?></b></p>
     <a href="../auth/logout.php">Logout</a>
+    <p><a href="loans.php">My Lending Group, Loans &amp; Co-Guarantors</a></p>
+
 
     <h2>My Savings</h2>
     <ul>
