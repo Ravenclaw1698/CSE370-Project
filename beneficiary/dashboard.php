@@ -32,6 +32,9 @@ $jobs = $stmt3->get_result();
 <body>
     <h1>Welcome, <?= htmlspecialchars($_SESSION["name"]) ?> (Beneficiary)</h1>
     <p>NID: <?= htmlspecialchars($profile["NID"]) ?> | KYC Status: <b><?= htmlspecialchars($profile["KYC_Status"]) ?></b></p>
+
+    <!-- NEW: Link to My Skills page -->
+    <a href="skills.php">Manage My Skills</a> |
     <a href="../auth/logout.php">Logout</a>
 
     <h2>My Savings</h2>
