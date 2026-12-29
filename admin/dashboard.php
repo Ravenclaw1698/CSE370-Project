@@ -27,6 +27,9 @@ $report = $stmt->get_result()->fetch_assoc();
     <!-- NEW: Links to Detailed Reports & Branch Expenses -->
     <a href="reports.php">Detailed Financial &amp; Placement Reports</a> |
     <a href="expenses.php">Branch Expenses</a> |
+    <a href="loans.php">Loan Approvals & Schedules</a> |
+    <a href="installments.php">Installment Payments & Fines</a> |
+
     <a href="../auth/logout.php">Logout</a>
 
     <h2><?= htmlspecialchars($report["Branch_Name"]) ?> — Live Report</h2>

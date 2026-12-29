@@ -38,6 +38,7 @@ $jobs = $stmt3->get_result();
     <a href="../auth/logout.php">Logout</a>
     <p>
         <a href="loans.php">My Lending Group, Loans &amp; Co-Guarantors</a> |
+        <a href="savings.php">My Savings &amp; Balance Locks</a> |
         <a href="jobs.php">Browse &amp; Apply for Jobs</a> |
         <a href="payroll.php">My Salary &amp; Payroll History</a>
     </p>
