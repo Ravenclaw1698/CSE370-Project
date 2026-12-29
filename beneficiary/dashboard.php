@@ -36,6 +36,8 @@ $jobs = $stmt3->get_result();
     <!-- NEW: Link to My Skills page -->
     <a href="skills.php">Manage My Skills</a> |
     <a href="../auth/logout.php">Logout</a>
+    <p><a href="loans.php">My Lending Group, Loans &amp; Co-Guarantors</a></p>
+
 
     <h2>My Savings</h2>
     <ul>
