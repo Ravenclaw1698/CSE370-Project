@@ -23,6 +23,10 @@ $report = $stmt->get_result()->fetch_assoc();
 <head><title>Branch Admin Dashboard</title></head>
 <body>
     <h1>Welcome, <?= htmlspecialchars($_SESSION["name"]) ?> (Branch Admin)</h1>
+
+    <!-- NEW: Links to Detailed Reports & Branch Expenses -->
+    <a href="reports.php">Detailed Financial &amp; Placement Reports</a> |
+    <a href="expenses.php">Branch Expenses</a> |
     <a href="../auth/logout.php">Logout</a>
 
     <h2><?= htmlspecialchars($report["Branch_Name"]) ?> — Live Report</h2>
