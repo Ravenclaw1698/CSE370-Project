@@ -1,5 +1,6 @@
 <?php
 require_once "../includes/auth_check.php";
+require_once "../includes/layout.php";
 requireRole("employer");
 
 $employerId = (int)$_SESSION["user_id"];
@@ -199,24 +200,19 @@ $stmtJobs = $conn->prepare("
 $stmtJobs->bind_param("i", $employerId);
 $stmtJobs->execute();
 $jobs = $stmtJobs->get_result();
+render_app_start(
+    "Post & Manage Jobs",
+    "Set skill prerequisites & seat limits — postings auto-close when filled",
+    "jobs",
+    $conn
+);
 ?>
-<!DOCTYPE html>
-<html>
-<head><title>Manage Job Postings</title></head>
-<body>
-    <h1>Post &amp; Manage Jobs</h1>
-    <p>
-        <a href="dashboard.php">&larr; Back to Dashboard</a> |
-        <a href="applicants.php">Applicants &amp; Interviews</a> |
-        <a href="payroll.php">Monthly Payroll</a> |
-        <a href="../auth/logout.php">Logout</a>
-    </p>
-
+<div class="page-content" style="display:flex;flex-direction:column;gap:20px;">
     <?php if ($error !== ""): ?>
-        <p style="color: red;"><b><?= htmlspecialchars($error) ?></b></p>
+        <div class="alert alert-error"><b><?= htmlspecialchars($error) ?></b></div>
     <?php endif; ?>
     <?php if ($success !== ""): ?>
-        <p style="color: green;"><b><?= htmlspecialchars($success) ?></b></p>
+        <div class="alert alert-success"><b><?= htmlspecialchars($success) ?></b></div>
     <?php endif; ?>
 
     <h2>Post a New Job</h2>
@@ -357,5 +353,5 @@ $jobs = $stmtJobs->get_result();
             <?php endwhile; ?>
         </table>
     <?php endif; ?>
-</body>
-</html>
+</div>
+<?php render_app_end(); ?>

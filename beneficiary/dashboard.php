@@ -1,10 +1,7 @@
 <?php
-require_once "../config/db.php";
-
-if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "beneficiary") {
-    header("Location: ../auth/login.php");
-    exit;
-}
+require_once "../includes/auth_check.php";
+require_once "../includes/layout.php";
+requireRole("beneficiary");
 
 $userId = $_SESSION["user_id"];
 
@@ -25,40 +22,117 @@ $stmt3 = $conn->prepare("SELECT Title, CompanyName, Salary, Location, OpenSeats 
 $stmt3->bind_param("i", $userId);
 $stmt3->execute();
 $jobs = $stmt3->get_result();
+
+$totalBal = (float)($savings["Current_Balance"] ?? 0);
+$lockedBal = (float)($savings["LockedAmount"] ?? 0);
+$availBal = (float)($savings["Available_Balance"] ?? 0);
+$availPct = $totalBal > 0 ? round(($availBal / $totalBal) * 100, 1) : 0;
+
+render_app_start(
+    "Beneficiary Overview",
+    "NID: " . $profile["NID"] . " · KYC Status: " . $profile["KYC_Status"],
+    "dashboard",
+    $conn
+);
 ?>
-<!DOCTYPE html>
-<html>
-<head><title>Beneficiary Dashboard</title></head>
-<body>
-    <h1>Welcome, <?= htmlspecialchars($_SESSION["name"]) ?> (Beneficiary)</h1>
-    <p>NID: <?= htmlspecialchars($profile["NID"]) ?> | KYC Status: <b><?= htmlspecialchars($profile["KYC_Status"]) ?></b></p>
+<?php if ($profile["KYC_Status"] !== "Verified"): ?>
+    <div class="alert alert-error">
+        <span><b>NID Verification Pending:</b> Your KYC status is <b><?= htmlspecialchars($profile["KYC_Status"]) ?></b>. A Field Officer must verify your NID before you can borrow loans or apply for jobs.</span>
+    </div>
+<?php endif; ?>
 
-    <!-- NEW: Link to My Skills page -->
-    <a href="skills.php">Manage My Skills</a> |
-    <a href="../auth/logout.php">Logout</a>
-    <p>
-        <a href="loans.php">My Lending Group, Loans &amp; Co-Guarantors</a> |
-        <a href="savings.php">My Savings &amp; Balance Locks</a> |
-        <a href="jobs.php">Browse &amp; Apply for Jobs</a> |
-        <a href="payroll.php">My Salary &amp; Payroll History</a>
-    </p>
+<section class="kpi-grid">
+    <div class="kpi-card featured">
+        <div class="kpi-label"><span>Total Savings</span><span data-status-pill><?= htmlspecialchars($profile["KYC_Status"]) ?></span></div>
+        <div class="kpi-value">৳<?= number_format($totalBal, 2) ?></div>
+        <div class="progress-track">
+            <div class="progress-fill" style="width:<?= min(100, max(0, $availPct)) ?>%;"></div>
+        </div>
+        <div class="kpi-sub"><?= $availPct ?>% available for withdrawal</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label"><span>Locked Collateral</span></div>
+        <div class="kpi-value">৳<?= number_format($lockedBal, 2) ?></div>
+        <div class="kpi-sub">10% guarantor balance lock</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label"><span>Available Balance</span></div>
+        <div class="kpi-value">৳<?= number_format($availBal, 2) ?></div>
+        <div class="kpi-sub">Ready for withdrawal or peer lock</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label"><span>Matched Open Jobs</span></div>
+        <div class="kpi-value"><?= (int)$jobs->num_rows ?></div>
+        <div class="kpi-sub">Based on verified work skills</div>
+    </div>
+</section>
 
+<section class="bento-card">
+    <div class="bento-card-head">
+        <div>
+            <h2>Jobs Matched to My Verified Skills</h2>
+            <p class="bento-card-desc">Automatically matched via <code>v_skill_matched_jobs</code>.</p>
+        </div>
+        <a href="jobs.php" class="btn btn-sm">Browse &amp; Apply &rarr;</a>
+    </div>
+    <?php if ($jobs->num_rows === 0): ?>
+        <div class="empty-state">
+            No matching open jobs right now. Add and verify your skills under <a href="skills.php">My Skills</a>.
+        </div>
+    <?php else: ?>
+        <div class="item-list">
+            <?php while ($job = $jobs->fetch_assoc()): ?>
+                <div class="item-row">
+                    <div>
+                        <div class="item-row-title"><?= htmlspecialchars($job["Title"]) ?></div>
+                        <div class="item-row-meta"><?= htmlspecialchars($job["CompanyName"]) ?> · <?= htmlspecialchars($job["Location"]) ?></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <strong class="tabular">৳<?= number_format((float)$job["Salary"], 2) ?>/mo</strong>
+                        <span class="badge badge-success"><?= (int)$job["OpenSeats"] ?> open seats</span>
+                    </div>
+                </div>
+            <?php endwhile; ?>
+        </div>
+    <?php endif; ?>
+</section>
 
-    <h2>My Savings</h2>
-    <ul>
-        <li>Total Balance: <?= $savings["Current_Balance"] ?? 0 ?></li>
-        <li>Locked (Guarantor): <?= $savings["LockedAmount"] ?? 0 ?></li>
-        <li>Available Balance: <?= $savings["Available_Balance"] ?? 0 ?></li>
-    </ul>
-
-    <h2>Jobs Matched to My Verified Skills</h2>
-    <ul>
-        <?php while ($job = $jobs->fetch_assoc()): ?>
-            <li>
-                <b><?= htmlspecialchars($job["Title"]) ?></b> at <?= htmlspecialchars($job["CompanyName"]) ?>
-                — Salary: <?= $job["Salary"] ?> | Open Seats: <?= $job["OpenSeats"] ?>
-            </li>
-        <?php endwhile; ?>
-    </ul>
-</body>
-</html>
+<section class="bento-card">
+    <div class="bento-card-head">
+        <div>
+            <h2>Quick Actions</h2>
+            <p class="bento-card-desc">Navigate your peer lending, micro-savings, skills, and payroll history.</p>
+        </div>
+    </div>
+    <div class="two-col-grid">
+        <div class="item-row">
+            <div>
+                <div class="item-row-title">Lending Group &amp; Loans</div>
+                <div class="item-row-meta">View peers, apply for loans &amp; add co-guarantors</div>
+            </div>
+            <a href="loans.php" class="btn btn-secondary btn-sm">Open &rarr;</a>
+        </div>
+        <div class="item-row">
+            <div>
+                <div class="item-row-title">Micro-Savings &amp; Locks</div>
+                <div class="item-row-meta">Deposit, withdraw &amp; track transaction history</div>
+            </div>
+            <a href="savings.php" class="btn btn-secondary btn-sm">Open &rarr;</a>
+        </div>
+        <div class="item-row">
+            <div>
+                <div class="item-row-title">Manage My Work Skills</div>
+                <div class="item-row-meta">Add skills for Field Officer proficiency verification</div>
+            </div>
+            <a href="skills.php" class="btn btn-secondary btn-sm">Open &rarr;</a>
+        </div>
+        <div class="item-row">
+            <div>
+                <div class="item-row-title">Salary &amp; Payroll Slips</div>
+                <div class="item-row-meta">Track auto loan repayments &amp; savings credits</div>
+            </div>
+            <a href="payroll.php" class="btn btn-secondary btn-sm">Open &rarr;</a>
+        </div>
+    </div>
+</section>
+<?php render_app_end(); ?>

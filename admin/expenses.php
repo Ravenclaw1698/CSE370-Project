@@ -1,5 +1,6 @@
 <?php
 require_once "../includes/auth_check.php";
+require_once "../includes/layout.php";
 requireRole("admin");
 
 $adminId = $_SESSION["user_id"];
@@ -88,59 +89,94 @@ $stmtList = $conn->prepare("
 $stmtList->bind_param("i", $branchId);
 $stmtList->execute();
 $expenses = $stmtList->get_result();
+render_app_start(
+    "Branch Expenses",
+    $branch["Branch_Name"] . " · Cash balance: ৳" . number_format((float)$branch["AvailableFund"], 2),
+    "expenses",
+    $conn
+);
 ?>
-<!DOCTYPE html>
-<html>
-<head><title>Branch Expenses</title></head>
-<body>
-    <h1><?= htmlspecialchars($branch["Branch_Name"]) ?> — Expenses</h1>
-    <p>Current Available Fund: <b><?= number_format((float)$branch["AvailableFund"], 2) ?></b></p>
-    <a href="dashboard.php">← Back to Dashboard</a> |
-    <a href="reports.php">View Reports</a> |
-    <a href="../auth/logout.php">Logout</a>
+    <?php if ($error): ?><div class="alert alert-error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
+    <?php if ($success): ?><div class="alert alert-success"><?= htmlspecialchars($success) ?></div><?php endif; ?>
 
-    <?php if ($error): ?><p style="color:red;"><?= htmlspecialchars($error) ?></p><?php endif; ?>
-    <?php if ($success): ?><p style="color:green;"><?= htmlspecialchars($success) ?></p><?php endif; ?>
+    <section class="two-col-grid">
+        <div class="bento-card">
+            <div class="bento-card-head">
+                <div>
+                    <h2>Record New Expense</h2>
+                    <p class="bento-card-desc">Atomically deducts from branch cash and logs into <code>BRANCH_EXPENSE</code>.</p>
+                </div>
+            </div>
+            <form method="POST" class="form-stack">
+                <div class="field">
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="Office Rent">Office Rent</option>
+                        <option value="Field Transport">Field Transport</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Training & Supplies">Training &amp; Supplies</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label>Amount (৳)</label>
+                        <input type="number" step="0.01" min="0.01" name="amount" required>
+                    </div>
+                    <div class="field">
+                        <label>Date</label>
+                        <input type="date" name="expense_date" value="<?= date('Y-m-d') ?>" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Description</label>
+                    <input type="text" name="description" placeholder="Optional note">
+                </div>
+                <button type="submit" class="btn">Record Expense</button>
+            </form>
+        </div>
 
-    <h2>Record New Expense</h2>
-    <form method="POST">
-        Category:
-        <select name="category" required>
-            <option value="Office Rent">Office Rent</option>
-            <option value="Field Transport">Field Transport</option>
-            <option value="Utilities">Utilities</option>
-            <option value="Training & Supplies">Training &amp; Supplies</option>
-            <option value="Other">Other</option>
-        </select><br><br>
-        Amount: <input type="number" step="0.01" min="0.01" name="amount" required><br><br>
-        Date: <input type="date" name="expense_date" value="<?= date('Y-m-d') ?>" required><br><br>
-        Description: <input type="text" name="description" placeholder="Optional note"><br><br>
-        <button type="submit">Record Expense</button>
-    </form>
+        <div class="bento-card">
+            <div class="bento-card-head">
+                <div>
+                    <h2>Spending by Category</h2>
+                    <p class="bento-card-desc">Aggregated branch spend (<code>GROUP BY Category</code>).</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Category</th><th>Entries</th><th>Total Spent</th></tr>
+                    <?php while ($row = $byCategory->fetch_assoc()): ?>
+                    <tr>
+                        <td><strong><?= htmlspecialchars($row["Category"]) ?></strong></td>
+                        <td><?= $row["Entries"] ?></td>
+                        <td class="tabular">৳<?= number_format((float)$row["TotalSpent"], 2) ?></td>
+                    </tr>
+                    <?php endwhile; ?>
+                </table>
+            </div>
+        </div>
+    </section>
 
-    <h2>Spending by Category</h2>
-    <table border="1" cellpadding="8">
-        <tr><th>Category</th><th>Entries</th><th>Total Spent</th></tr>
-        <?php while ($row = $byCategory->fetch_assoc()): ?>
-        <tr>
-            <td><?= htmlspecialchars($row["Category"]) ?></td>
-            <td><?= $row["Entries"] ?></td>
-            <td><?= number_format((float)$row["TotalSpent"], 2) ?></td>
-        </tr>
-        <?php endwhile; ?>
-    </table>
-
-    <h2>Expense Ledger</h2>
-    <table border="1" cellpadding="8">
-        <tr><th>Date</th><th>Category</th><th>Amount</th><th>Description</th></tr>
-        <?php while ($row = $expenses->fetch_assoc()): ?>
-        <tr>
-            <td><?= htmlspecialchars($row["ExpenseDate"]) ?></td>
-            <td><?= htmlspecialchars($row["Category"]) ?></td>
-            <td><?= number_format((float)$row["Amount"], 2) ?></td>
-            <td><?= htmlspecialchars($row["Description"] ?? "—") ?></td>
-        </tr>
-        <?php endwhile; ?>
-    </table>
-</body>
-</html>
+    <section class="bento-card">
+        <div class="bento-card-head">
+            <div>
+                <h2>Expense Ledger</h2>
+                <p class="bento-card-desc">Complete history of recorded disbursements for <?= htmlspecialchars($branch["Branch_Name"]) ?>.</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <tr><th>Date</th><th>Category</th><th>Amount</th><th>Description</th></tr>
+                <?php while ($row = $expenses->fetch_assoc()): ?>
+                <tr>
+                    <td class="tabular"><?= htmlspecialchars($row["ExpenseDate"]) ?></td>
+                    <td><span class="badge badge-neutral"><?= htmlspecialchars($row["Category"]) ?></span></td>
+                    <td class="tabular"><strong>৳<?= number_format((float)$row["Amount"], 2) ?></strong></td>
+                    <td><?= htmlspecialchars($row["Description"] ?? "—") ?></td>
+                </tr>
+                <?php endwhile; ?>
+            </table>
+        </div>
+    </section>
+<?php render_app_end(); ?>

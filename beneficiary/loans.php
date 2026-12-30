@@ -1,5 +1,6 @@
 <?php
 require_once "../includes/auth_check.php";
+require_once "../includes/layout.php";
 requireRole("beneficiary");
 
 $userId = $_SESSION["user_id"];
@@ -144,34 +145,35 @@ $stmtGuarantors = $conn->prepare("
     INNER JOIN USER u ON lg.Guarantor_BeneficiaryID = u.UserID
     WHERE lg.LoanID = ?
 ");
+render_app_start(
+    "Lending Group & Loans",
+    "KYC Status: " . $profile["KYC_Status"] . (!empty($profile["GroupName"]) ? " · Group: " . $profile["GroupName"] : ""),
+    "loans",
+    $conn
+);
 ?>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Group &amp; Loans</title>
-</head>
-<body>
-    <h1>My Lending Group &amp; Loans</h1>
-    <p>
-        Logged in as: <b><?= htmlspecialchars($_SESSION["name"]) ?></b>
-        | KYC Status: <b><?= htmlspecialchars($profile["KYC_Status"]) ?></b>
-        | <a href="dashboard.php">Back to Dashboard</a>
-        | <a href="../auth/logout.php">Logout</a>
-    </p>
-
+<div class="page-content" style="display:flex;flex-direction:column;gap:20px;">
     <?php if ($success != ""): ?>
-        <p style="color: green;"><b><?= htmlspecialchars($success) ?></b></p>
+        <div class="alert alert-success"><b><?= htmlspecialchars($success) ?></b></div>
     <?php endif; ?>
     <?php if ($error != ""): ?>
-        <p style="color: red;"><b><?= htmlspecialchars($error) ?></b></p>
+        <div class="alert alert-error"><b><?= htmlspecialchars($error) ?></b></div>
     <?php endif; ?>
 
-    <h2>My Savings</h2>
-    <ul>
-        <li>Total Balance: <?= $savings["Current_Balance"] ?? 0 ?></li>
-        <li>Locked (Guarantor): <?= $savings["LockedAmount"] ?? 0 ?></li>
-        <li>Available Balance: <?= $savings["Available_Balance"] ?? 0 ?></li>
-    </ul>
+    <section class="kpi-grid">
+        <div class="kpi-card featured">
+            <div class="kpi-label"><span>Total Savings</span></div>
+            <div class="kpi-value">৳<?= number_format((float)($savings["Current_Balance"] ?? 0), 2) ?></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label"><span>Locked (Guarantor)</span></div>
+            <div class="kpi-value">৳<?= number_format((float)($savings["LockedAmount"] ?? 0), 2) ?></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label"><span>Available Balance</span></div>
+            <div class="kpi-value">৳<?= number_format((float)($savings["Available_Balance"] ?? 0), 2) ?></div>
+        </div>
+    </section>
 
     <h2>My Lending Group</h2>
     <?php if (empty($profile["GroupID"])): ?>
@@ -282,5 +284,5 @@ $stmtGuarantors = $conn->prepare("
             </tr>
         <?php endwhile; ?>
     </table>
-</body>
-</html>
+</div>
+<?php render_app_end(); ?>

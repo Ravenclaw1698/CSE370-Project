@@ -1,5 +1,6 @@
 <?php
 require_once "../includes/auth_check.php";
+require_once "../includes/layout.php";
 requireRole("admin");
 
 $adminId = $_SESSION["user_id"];
@@ -75,91 +76,131 @@ $stmtHired = $conn->prepare("
 $stmtHired->bind_param("i", $branchId);
 $stmtHired->execute();
 $hiredList = $stmtHired->get_result();
+render_app_start(
+    "Live Financial & Placement Reports",
+    $report["Branch_Name"] . " · " . $report["District"] . " District",
+    "reports",
+    $conn
+);
 ?>
-<!DOCTYPE html>
-<html>
-<head><title>Branch Reports</title></head>
-<body>
-    <h1><?= htmlspecialchars($report["Branch_Name"]) ?> — Financial &amp; Placement Report</h1>
-    <p>District: <?= htmlspecialchars($report["District"]) ?></p>
-    <a href="dashboard.php">← Back to Dashboard</a> |
-    <a href="expenses.php">Branch Expenses</a> |
-    <a href="../auth/logout.php">Logout</a>
+    <section class="kpi-grid">
+        <div class="kpi-card featured">
+            <div class="kpi-label"><span>Cash Balance</span></div>
+            <div class="kpi-value">৳<?= number_format((float)$report["AvailableFund"], 2) ?></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label"><span>Total Expenses</span></div>
+            <div class="kpi-value">৳<?= number_format((float)$report["TotalExpenses"], 2) ?></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label"><span>Active / Overdue Loans</span></div>
+            <div class="kpi-value"><?= (int)$report["ActiveLoans"] ?> <span style="font-size:14px;color:var(--text-muted);">/ <?= (int)$report["OverdueLoans"] ?> overdue</span></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label"><span>Overdue Rate</span></div>
+            <div class="kpi-value"><?= number_format((float)$report["OverdueInstallmentRatePct"], 2) ?>%</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label"><span>Hired Beneficiaries</span></div>
+            <div class="kpi-value"><?= (int)$report["HiredBeneficiaries"] ?></div>
+        </div>
+    </section>
 
-    <h2>1. Live Financial &amp; Placement Summary</h2>
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>Cash Balance</th><th>Total Expenses</th><th>Active Loans</th>
-            <th>Overdue Loans</th><th>Overdue Rate (%)</th><th>Hired Beneficiaries</th>
-        </tr>
-        <tr>
-            <td><?= number_format((float)$report["AvailableFund"], 2) ?></td>
-            <td><?= number_format((float)$report["TotalExpenses"], 2) ?></td>
-            <td><?= $report["ActiveLoans"] ?></td>
-            <td><?= $report["OverdueLoans"] ?></td>
-            <td><?= $report["OverdueInstallmentRatePct"] ?>%</td>
-            <td><?= $report["HiredBeneficiaries"] ?></td>
-        </tr>
-    </table>
+    <section class="two-col-grid">
+        <div class="bento-card">
+            <div class="bento-card-head">
+                <div>
+                    <h2>Loan Portfolio by Status</h2>
+                    <p class="bento-card-desc">Aggregated across all branch loans.</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Status</th><th>Loan Count</th><th>Total Principal</th></tr>
+                    <?php while ($row = $loanPortfolio->fetch_assoc()): ?>
+                    <tr>
+                        <td><b><?= htmlspecialchars($row["LoanStatus"]) ?></b></td>
+                        <td class="tabular"><?= $row["LoanCount"] ?></td>
+                        <td class="tabular">৳<?= number_format((float)$row["TotalPrincipal"], 2) ?></td>
+                    </tr>
+                    <?php endwhile; ?>
+                </table>
+            </div>
+        </div>
 
-    <h2>2. Loan Portfolio by Status</h2>
-    <table border="1" cellpadding="8">
-        <tr><th>Status</th><th>Loan Count</th><th>Total Principal</th></tr>
-        <?php while ($row = $loanPortfolio->fetch_assoc()): ?>
-        <tr>
-            <td><?= htmlspecialchars($row["LoanStatus"]) ?></td>
-            <td><?= $row["LoanCount"] ?></td>
-            <td><?= number_format((float)$row["TotalPrincipal"], 2) ?></td>
-        </tr>
-        <?php endwhile; ?>
-    </table>
+        <div class="bento-card">
+            <div class="bento-card-head">
+                <div>
+                    <h2>Job Application Funnel</h2>
+                    <p class="bento-card-desc">Branch beneficiary hiring stages.</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Stage</th><th>Applications</th></tr>
+                    <?php while ($row = $hiringFunnel->fetch_assoc()): ?>
+                    <tr>
+                        <td><b><?= htmlspecialchars($row["StageStatus"]) ?></b></td>
+                        <td class="tabular"><?= $row["TotalApplications"] ?></td>
+                    </tr>
+                    <?php endwhile; ?>
+                </table>
+            </div>
+        </div>
+    </section>
 
-    <h2>3. Overdue &amp; Partial Installments Watchlist</h2>
-    <?php if ($overdueList->num_rows === 0): ?>
-        <p>No overdue or partial installments right now!</p>
-    <?php else: ?>
-        <table border="1" cellpadding="8">
-            <tr><th>Loan #</th><th>Borrower</th><th>Installment #</th><th>Due Date</th><th>Remaining Due</th><th>Status</th></tr>
-            <?php while ($row = $overdueList->fetch_assoc()): ?>
-            <tr>
-                <td><?= $row["LoanID"] ?></td>
-                <td><?= htmlspecialchars($row["BorrowerName"]) ?></td>
-                <td><?= $row["InstallmentNo"] ?></td>
-                <td><?= htmlspecialchars($row["DueDate"]) ?></td>
-                <td><?= number_format((float)$row["RemainingDue"], 2) ?></td>
-                <td><b><?= htmlspecialchars($row["Payment_Status"]) ?></b></td>
-            </tr>
-            <?php endwhile; ?>
-        </table>
-    <?php endif; ?>
+    <section class="bento-card">
+        <div class="bento-card-head">
+            <div>
+                <h2>Overdue &amp; Partial Installments Watchlist</h2>
+                <p class="bento-card-desc">Active repayments requiring field officer follow-up.</p>
+            </div>
+        </div>
+        <?php if ($overdueList->num_rows === 0): ?>
+            <div class="empty-state">No overdue or partial installments right now!</div>
+        <?php else: ?>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Loan #</th><th>Borrower</th><th>Installment #</th><th>Due Date</th><th>Remaining Due</th><th>Status</th></tr>
+                    <?php while ($row = $overdueList->fetch_assoc()): ?>
+                    <tr>
+                        <td class="tabular">#<?= $row["LoanID"] ?></td>
+                        <td><strong><?= htmlspecialchars($row["BorrowerName"]) ?></strong></td>
+                        <td class="tabular">#<?= $row["InstallmentNo"] ?></td>
+                        <td class="tabular"><?= htmlspecialchars($row["DueDate"]) ?></td>
+                        <td class="tabular">৳<?= number_format((float)$row["RemainingDue"], 2) ?></td>
+                        <td><b><?= htmlspecialchars($row["Payment_Status"]) ?></b></td>
+                    </tr>
+                    <?php endwhile; ?>
+                </table>
+            </div>
+        <?php endif; ?>
+    </section>
 
-    <h2>4. Job Application Funnel</h2>
-    <table border="1" cellpadding="8">
-        <tr><th>Stage</th><th>Applications</th></tr>
-        <?php while ($row = $hiringFunnel->fetch_assoc()): ?>
-        <tr>
-            <td><?= htmlspecialchars($row["StageStatus"]) ?></td>
-            <td><?= $row["TotalApplications"] ?></td>
-        </tr>
-        <?php endwhile; ?>
-    </table>
-
-    <h2>5. Successfully Hired Beneficiaries</h2>
-    <?php if ($hiredList->num_rows === 0): ?>
-        <p>No beneficiaries hired yet.</p>
-    <?php else: ?>
-        <table border="1" cellpadding="8">
-            <tr><th>Beneficiary</th><th>Job Title</th><th>Company</th><th>Salary</th><th>Interview Score</th></tr>
-            <?php while ($row = $hiredList->fetch_assoc()): ?>
-            <tr>
-                <td><?= htmlspecialchars($row["BeneficiaryName"]) ?></td>
-                <td><?= htmlspecialchars($row["JobTitle"]) ?></td>
-                <td><?= htmlspecialchars($row["CompanyName"]) ?></td>
-                <td><?= number_format((float)$row["Salary"], 2) ?></td>
-                <td><?= htmlspecialchars($row["Interview_Score"] ?? "—") ?></td>
-            </tr>
-            <?php endwhile; ?>
-        </table>
-    <?php endif; ?>
-</body>
-</html>
+    <section class="bento-card">
+        <div class="bento-card-head">
+            <div>
+                <h2>Successfully Hired Beneficiaries</h2>
+                <p class="bento-card-desc">Verified placements linked to partner employers.</p>
+            </div>
+        </div>
+        <?php if ($hiredList->num_rows === 0): ?>
+            <div class="empty-state">No beneficiaries hired yet.</div>
+        <?php else: ?>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Beneficiary</th><th>Job Title</th><th>Company</th><th>Salary</th><th>Interview Score</th></tr>
+                    <?php while ($row = $hiredList->fetch_assoc()): ?>
+                    <tr>
+                        <td><strong><?= htmlspecialchars($row["BeneficiaryName"]) ?></strong></td>
+                        <td><?= htmlspecialchars($row["JobTitle"]) ?></td>
+                        <td><?= htmlspecialchars($row["CompanyName"]) ?></td>
+                        <td class="tabular">৳<?= number_format((float)$row["Salary"], 2) ?></td>
+                        <td class="tabular"><?= htmlspecialchars($row["Interview_Score"] ?? "—") ?></td>
+                    </tr>
+                    <?php endwhile; ?>
+                </table>
+            </div>
+        <?php endif; ?>
+    </section>
+<?php render_app_end(); ?>

@@ -1,5 +1,6 @@
 <?php
 require_once "../includes/auth_check.php";
+require_once "../includes/layout.php";
 requireRole("beneficiary");
 
 $userId  = $_SESSION["user_id"];
@@ -46,51 +47,70 @@ $stmt = $conn->prepare("
 $stmt->bind_param("i", $userId);
 $stmt->execute();
 $mySkills = $stmt->get_result();
+render_app_start(
+    "My Work Skills",
+    "Add qualifications for Field Officer verification and employer matching",
+    "skills",
+    $conn
+);
 ?>
-<!DOCTYPE html>
-<html>
-<head><title>My Skills</title></head>
-<body>
-    <h1>My Work Skills</h1>
-    <a href="dashboard.php">← Back to Dashboard</a> |
-    <a href="../auth/logout.php">Logout</a>
+    <?php if ($error): ?><div class="alert alert-error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
+    <?php if ($success): ?><div class="alert alert-success"><?= htmlspecialchars($success) ?></div><?php endif; ?>
 
-    <?php if ($error): ?><p style="color:red;"><?= htmlspecialchars($error) ?></p><?php endif; ?>
-    <?php if ($success): ?><p style="color:green;"><?= htmlspecialchars($success) ?></p><?php endif; ?>
+    <section class="bento-card">
+        <div class="bento-card-head">
+            <div>
+                <h2>Add a New Skill</h2>
+                <p class="bento-card-desc">Your Field Officer will assess your level and mark it Verified.</p>
+            </div>
+        </div>
+        <form method="POST" class="form-inline">
+            <label>Skill
+                <select name="skill_id" required>
+                    <?php while ($sk = $allSkills->fetch_assoc()): ?>
+                        <option value="<?= $sk["SkillID"] ?>">
+                            <?= htmlspecialchars($sk["SkillName"] . " (" . $sk["Category"] . ")") ?>
+                        </option>
+                    <?php endwhile; ?>
+                </select>
+            </label>
 
-    <h2>Add a New Skill</h2>
-    <form method="POST">
-        <label>Skill:</label>
-        <select name="skill_id" required>
-            <?php while ($sk = $allSkills->fetch_assoc()): ?>
-                <option value="<?= $sk["SkillID"] ?>">
-                    <?= htmlspecialchars($sk["SkillName"] . " (" . $sk["Category"] . ")") ?>
-                </option>
-            <?php endwhile; ?>
-        </select>
+            <label>Proficiency
+                <select name="proficiency" required>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </label>
 
-        <label>Proficiency:</label>
-        <select name="proficiency" required>
-            <option value="Beginner">Beginner</option>
-            <option value="Intermediate">Intermediate</option>
-            <option value="Advanced">Advanced</option>
-        </select>
+            <button type="submit" class="btn">Add Skill</button>
+        </form>
+    </section>
 
-        <button type="submit">Add Skill</button>
-    </form>
-
-    <h2>My Profile Skills</h2>
-    <table border="1" cellpadding="8">
-        <tr><th>Skill</th><th>Category</th><th>Proficiency</th><th>Status</th><th>Verified On</th></tr>
-        <?php while ($row = $mySkills->fetch_assoc()): ?>
-        <tr>
-            <td><?= htmlspecialchars($row["SkillName"]) ?></td>
-            <td><?= htmlspecialchars($row["Category"]) ?></td>
-            <td><?= htmlspecialchars($row["Proficiency_Level"]) ?></td>
-            <td><b><?= htmlspecialchars($row["VerificationStatus"]) ?></b></td>
-            <td><?= htmlspecialchars($row["AssessedDate"] ?? "—") ?></td>
-        </tr>
-        <?php endwhile; ?>
-    </table>
-</body>
-</html>
+    <section class="bento-card">
+        <div class="bento-card-head">
+            <div>
+                <h2>My Profile Skills</h2>
+                <p class="bento-card-desc">Verified skills automatically unlock matching open jobs.</p>
+            </div>
+        </div>
+        <?php if ($mySkills->num_rows === 0): ?>
+            <div class="empty-state">You haven't added any skills yet.</div>
+        <?php else: ?>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Skill</th><th>Category</th><th>Proficiency</th><th>Status</th><th>Verified On</th></tr>
+                    <?php while ($row = $mySkills->fetch_assoc()): ?>
+                    <tr>
+                        <td><strong><?= htmlspecialchars($row["SkillName"]) ?></strong></td>
+                        <td><span class="badge badge-neutral"><?= htmlspecialchars($row["Category"]) ?></span></td>
+                        <td><?= htmlspecialchars($row["Proficiency_Level"]) ?></td>
+                        <td><b><?= htmlspecialchars($row["VerificationStatus"]) ?></b></td>
+                        <td class="tabular"><?= htmlspecialchars($row["AssessedDate"] ?? "—") ?></td>
+                    </tr>
+                    <?php endwhile; ?>
+                </table>
+            </div>
+        <?php endif; ?>
+    </section>
+<?php render_app_end(); ?>

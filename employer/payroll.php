@@ -1,5 +1,6 @@
 <?php
 require_once "../includes/auth_check.php";
+require_once "../includes/layout.php";
 requireRole("employer");
 
 $employerId = (int)$_SESSION["user_id"];
@@ -137,24 +138,19 @@ $stmtHistory = $conn->prepare("
 $stmtHistory->bind_param("i", $employerId);
 $stmtHistory->execute();
 $history = $stmtHistory->get_result();
+render_app_start(
+    "Monthly Payroll Disbursement",
+    "Automatic salary-linked loan repayment (up to 30%) & micro-savings deposit",
+    "payroll",
+    $conn
+);
 ?>
-<!DOCTYPE html>
-<html>
-<head><title>Monthly Payroll Disbursement</title></head>
-<body>
-    <h1>Monthly Payroll Disbursement</h1>
-    <p>
-        <a href="dashboard.php">&larr; Back to Dashboard</a> |
-        <a href="jobs.php">Post &amp; Manage Jobs</a> |
-        <a href="applicants.php">Applicants &amp; Interviews</a> |
-        <a href="../auth/logout.php">Logout</a>
-    </p>
-
+<div class="page-content" style="display:flex;flex-direction:column;gap:20px;">
     <?php if ($error !== ""): ?>
-        <p style="color: red;"><b><?= htmlspecialchars($error) ?></b></p>
+        <div class="alert alert-error"><b><?= htmlspecialchars($error) ?></b></div>
     <?php endif; ?>
     <?php if ($success !== ""): ?>
-        <p style="color: green;"><b><?= htmlspecialchars($success) ?></b></p>
+        <div class="alert alert-success"><b><?= htmlspecialchars($success) ?></b></div>
     <?php endif; ?>
 
     <h2>Hired Employees</h2>
@@ -252,5 +248,5 @@ $history = $stmtHistory->get_result();
             <?php endwhile; ?>
         </table>
     <?php endif; ?>
-</body>
-</html>
+</div>
+<?php render_app_end(); ?>

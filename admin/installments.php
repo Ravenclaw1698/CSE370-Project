@@ -1,5 +1,6 @@
 <?php
 require_once "../includes/auth_check.php";
+require_once "../includes/layout.php";
 requireRole("admin");
 
 $adminId = $_SESSION["user_id"];
@@ -203,45 +204,51 @@ $stmtGoodBorrowers = $conn->prepare("
 $stmtGoodBorrowers->bind_param("i", $branchId);
 $stmtGoodBorrowers->execute();
 $goodBorrowers = $stmtGoodBorrowers->get_result();
+render_app_start(
+    "Installment Payments & Late Fines",
+    $report["Branch_Name"] . " · Record full/partial repayments and assess overdue penalties",
+    "installments",
+    $conn
+);
 ?>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Installment Payments &amp; Late Fines</title>
-</head>
-<body>
-    <h1>Installment Payments &amp; Late Fines</h1>
-    <p>
-        Logged in as: <b><?= htmlspecialchars($_SESSION["name"]) ?></b> (Branch Admin) |
-        <a href="dashboard.php">Back to Dashboard</a> |
-        <a href="loans.php">Loan Approvals</a> |
-        <a href="reports.php">Reports</a> |
-        <a href="expenses.php">Expenses</a> |
-        <a href="../auth/logout.php">Logout</a>
-    </p>
-
+<div class="page-content" style="display:flex;flex-direction:column;gap:20px;">
     <?php if ($success != ""): ?>
-        <p style="color: green;"><b><?= htmlspecialchars($success) ?></b></p>
+        <div class="alert alert-success"><b><?= htmlspecialchars($success) ?></b></div>
     <?php endif; ?>
     <?php if ($error != ""): ?>
-        <p style="color: red;"><b><?= htmlspecialchars($error) ?></b></p>
+        <div class="alert alert-error"><b><?= htmlspecialchars($error) ?></b></div>
     <?php endif; ?>
 
-    <h2><?= htmlspecialchars($report["Branch_Name"]) ?> — Live Fund Status</h2>
-    <ul>
-        <li>Available Fund: <b><?= $report["AvailableFund"] ?></b></li>
-        <li>Active Loans: <b><?= $report["ActiveLoans"] ?></b></li>
-        <li>Overdue Installment Rate: <b><?= $report["OverdueInstallmentRatePct"] ?>%</b></li>
-    </ul>
+    <section class="kpi-grid">
+        <div class="kpi-card featured">
+            <div class="kpi-label"><span>Available Fund</span></div>
+            <div class="kpi-value">৳<?= number_format((float)$report["AvailableFund"], 2) ?></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label"><span>Active Loans</span></div>
+            <div class="kpi-value"><?= (int)$report["ActiveLoans"] ?></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label"><span>Overdue Rate</span></div>
+            <div class="kpi-value"><?= number_format((float)$report["OverdueInstallmentRatePct"], 2) ?>%</div>
+        </div>
+    </section>
 
-    <h2>Apply Late Fines to Overdue Installments</h2>
-    <form method="POST">
-        <input type="hidden" name="action" value="apply_fines">
-        <label>Fine Rate (%):
-            <input type="number" name="fine_rate" step="0.01" min="0.01" max="100" value="5.00" required>
-        </label>
-        <button type="submit">Apply Late Fines</button>
-    </form>
+    <section class="bento-card">
+        <div class="bento-card-head">
+            <div>
+                <h2>Apply Late Fines to Overdue Installments</h2>
+                <p class="bento-card-desc">Runs <code>sp_apply_late_fines</code> across missed due dates.</p>
+            </div>
+        </div>
+        <form method="POST" class="form-inline">
+            <input type="hidden" name="action" value="apply_fines">
+            <label>Fine Rate (%)
+                <input type="number" name="fine_rate" step="0.01" min="0.01" max="100" value="5.00" required>
+            </label>
+            <button type="submit" class="btn btn-danger">Apply Late Fines</button>
+        </form>
+    </section>
 
     <h2>Branch Installment Summary</h2>
     <?php if ($summary->num_rows == 0): ?>
@@ -369,5 +376,5 @@ $goodBorrowers = $stmtGoodBorrowers->get_result();
             <?php endwhile; ?>
         </ul>
     <?php endif; ?>
-</body>
-</html>
+</div>
+<?php render_app_end(); ?>

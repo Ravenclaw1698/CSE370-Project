@@ -1,5 +1,6 @@
 <?php
 require_once "../includes/auth_check.php";
+require_once "../includes/layout.php";
 requireRole("beneficiary");
 
 $userId = $_SESSION["user_id"];
@@ -202,62 +203,76 @@ if ($account) {
     $stmtTxns->execute();
     $transactions = $stmtTxns->get_result();
 }
+render_app_start(
+    "Micro-Savings & Balance Locks",
+    "Manage deposits, withdrawals, and 10% co-guarantor collateral locks",
+    "savings",
+    $conn
+);
 ?>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Savings &amp; Balance Locks</title>
-</head>
-<body>
-    <h1>My Micro-Savings &amp; Balance Locks</h1>
-    <p>
-        Logged in as: <b><?= htmlspecialchars($_SESSION["name"]) ?></b> |
-        <a href="dashboard.php">Back to Dashboard</a> |
-        <a href="loans.php">My Group &amp; Loans</a> |
-        <a href="../auth/logout.php">Logout</a>
-    </p>
-
+<div class="page-content" style="display:flex;flex-direction:column;gap:20px;">
     <?php if ($success != ""): ?>
-        <p style="color: green;"><b><?= htmlspecialchars($success) ?></b></p>
+        <div class="alert alert-success"><b><?= htmlspecialchars($success) ?></b></div>
     <?php endif; ?>
     <?php if ($error != ""): ?>
-        <p style="color: red;"><b><?= htmlspecialchars($error) ?></b></p>
+        <div class="alert alert-error"><b><?= htmlspecialchars($error) ?></b></div>
     <?php endif; ?>
 
     <?php if (!$account): ?>
-        <p>You do not have a savings account yet.</p>
-        <form method="POST">
-            <input type="hidden" name="action" value="open_account">
-            <button type="submit">Open Savings Account</button>
-        </form>
+        <div class="bento-card">
+            <p>You do not have a savings account yet.</p>
+            <form method="POST">
+                <input type="hidden" name="action" value="open_account">
+                <button type="submit" class="btn">Open Savings Account</button>
+            </form>
+        </div>
     <?php else: ?>
-        <h2>Account Overview</h2>
-        <ul>
-            <li>Account ID: <b><?= $account["AccountID"] ?></b></li>
-            <li>Opened Date: <b><?= htmlspecialchars($account["OpenedDate"]) ?></b></li>
-            <li>Total Balance: <b><?= $account["Current_Balance"] ?></b></li>
-            <li>Locked Amount (Co-Guarantor Collateral): <b><?= $account["LockedAmount"] ?></b></li>
-            <li>Available Balance (Withdrawable): <b><?= $account["Available_Balance"] ?></b></li>
-        </ul>
+        <section class="kpi-grid">
+            <div class="kpi-card featured">
+                <div class="kpi-label"><span>Total Balance</span><span class="badge badge-neutral">Acct #<?= $account["AccountID"] ?></span></div>
+                <div class="kpi-value">৳<?= number_format((float)$account["Current_Balance"], 2) ?></div>
+                <div class="kpi-sub">Opened <?= htmlspecialchars($account["OpenedDate"]) ?></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label"><span>Locked Collateral</span></div>
+                <div class="kpi-value">৳<?= number_format((float)$account["LockedAmount"], 2) ?></div>
+                <div class="kpi-sub">Co-guarantor 10% hold</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label"><span>Available (Withdrawable)</span></div>
+                <div class="kpi-value">৳<?= number_format((float)$account["Available_Balance"], 2) ?></div>
+                <div class="kpi-sub">Protected by DB check constraint</div>
+            </div>
+        </section>
 
-        <h2>Deposit Money</h2>
-        <form method="POST">
-            <input type="hidden" name="action" value="deposit">
-            <label>Amount:
-                <input type="number" name="amount" step="0.01" min="0.01" required>
-            </label>
-            <button type="submit">Deposit</button>
-        </form>
+        <section class="two-col-grid">
+            <div class="bento-card">
+                <div class="bento-card-head"><h2>Deposit Money</h2></div>
+                <form method="POST" class="form-inline">
+                    <input type="hidden" name="action" value="deposit">
+                    <label>Amount (৳)
+                        <input type="number" name="amount" step="0.01" min="0.01" required>
+                    </label>
+                    <button type="submit" class="btn btn-success">Deposit</button>
+                </form>
+            </div>
 
-        <h2>Withdraw Money</h2>
-        <p>You cannot withdraw locked money. Try entering more than your Available Balance to test the database constraint.</p>
-        <form method="POST">
-            <input type="hidden" name="action" value="withdraw">
-            <label>Amount:
-                <input type="number" name="amount" step="0.01" min="0.01" required>
-            </label>
-            <button type="submit">Withdraw</button>
-        </form>
+            <div class="bento-card">
+                <div class="bento-card-head">
+                    <div>
+                        <h2>Withdraw Money</h2>
+                        <p class="bento-card-desc">Cannot exceed available balance (locked collateral stays protected).</p>
+                    </div>
+                </div>
+                <form method="POST" class="form-inline">
+                    <input type="hidden" name="action" value="withdraw">
+                    <label>Amount (৳)
+                        <input type="number" name="amount" step="0.01" min="0.01" required>
+                    </label>
+                    <button type="submit" class="btn btn-secondary">Withdraw</button>
+                </form>
+            </div>
+        </section>
 
         <h2>Active Loans Locking My Savings (10% Per Co-Guaranteed Loan)</h2>
         <?php if ($lockedLoans->num_rows == 0): ?>
@@ -347,5 +362,5 @@ if ($account) {
             </table>
         <?php endif; ?>
     <?php endif; ?>
-</body>
-</html>
+</div>
+<?php render_app_end(); ?>

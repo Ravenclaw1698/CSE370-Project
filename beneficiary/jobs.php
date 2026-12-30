@@ -1,5 +1,6 @@
 <?php
 require_once "../includes/auth_check.php";
+require_once "../includes/layout.php";
 requireRole("beneficiary");
 
 $userId  = (int)$_SESSION["user_id"];
@@ -115,35 +116,25 @@ $stmtApps = $conn->prepare("
 $stmtApps->bind_param("i", $userId);
 $stmtApps->execute();
 $myApplications = $stmtApps->get_result();
+render_app_start(
+    "Skill-Matched Jobs & Applications",
+    "KYC Status: " . $profile["KYC_Status"] . " · Automatically matched to verified skills",
+    "jobs",
+    $conn
+);
 ?>
-<!DOCTYPE html>
-<html>
-<head><title>Skill-Matched Jobs &amp; Applications</title></head>
-<body>
-    <h1>Skill-Matched Jobs &amp; My Applications</h1>
-    <p>
-        Logged in as: <b><?= htmlspecialchars($_SESSION["name"]) ?></b>
-        | KYC Status: <b><?= htmlspecialchars($profile["KYC_Status"]) ?></b>
-    </p>
-    <p>
-        <a href="dashboard.php">&larr; Back to Dashboard</a> |
-        <a href="skills.php">Manage My Skills</a> |
-        <a href="payroll.php">My Salary &amp; Payroll</a> |
-        <a href="../auth/logout.php">Logout</a>
-    </p>
-
+<div class="page-content" style="display:flex;flex-direction:column;gap:20px;">
     <?php if ($profile["KYC_Status"] !== "Verified"): ?>
-        <p style="color: red;">
-            <b>Notice:</b> Your NID/KYC status is <b><?= htmlspecialchars($profile["KYC_Status"]) ?></b>.
-            A Field Officer must verify your NID before you can see or apply for skill-matched jobs.
-        </p>
+        <div class="alert alert-error">
+            <span><b>Notice:</b> Your NID/KYC status is <b><?= htmlspecialchars($profile["KYC_Status"]) ?></b>. A Field Officer must verify your NID before you can see or apply for skill-matched jobs.</span>
+        </div>
     <?php endif; ?>
 
     <?php if ($error !== ""): ?>
-        <p style="color: red;"><b><?= htmlspecialchars($error) ?></b></p>
+        <div class="alert alert-error"><b><?= htmlspecialchars($error) ?></b></div>
     <?php endif; ?>
     <?php if ($success !== ""): ?>
-        <p style="color: green;"><b><?= htmlspecialchars($success) ?></b></p>
+        <div class="alert alert-success"><b><?= htmlspecialchars($success) ?></b></div>
     <?php endif; ?>
 
     <h2>Open Jobs Matched to My Verified Skills</h2>
@@ -217,5 +208,5 @@ $myApplications = $stmtApps->get_result();
             <?php endwhile; ?>
         </table>
     <?php endif; ?>
-</body>
-</html>
+</div>
+<?php render_app_end(); ?>

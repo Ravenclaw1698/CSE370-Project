@@ -1,5 +1,6 @@
 <?php
 require_once "../includes/auth_check.php";
+require_once "../includes/layout.php";
 requireRole("employer");
 
 $employerId    = (int)$_SESSION["user_id"];
@@ -171,24 +172,19 @@ if ($filterJobId > 0) {
 }
 $stmtApps->execute();
 $applicants = $stmtApps->get_result();
+render_app_start(
+    "Applicants & Interview Pipeline",
+    "Shortlist verified candidates, schedule interviews, score & hire",
+    "applicants",
+    $conn
+);
 ?>
-<!DOCTYPE html>
-<html>
-<head><title>Applicants &amp; Interview Pipeline</title></head>
-<body>
-    <h1>Applicants &amp; Interview Pipeline</h1>
-    <p>
-        <a href="dashboard.php">&larr; Back to Dashboard</a> |
-        <a href="jobs.php">Post &amp; Manage Jobs</a> |
-        <a href="payroll.php">Monthly Payroll</a> |
-        <a href="../auth/logout.php">Logout</a>
-    </p>
-
+<div class="page-content" style="display:flex;flex-direction:column;gap:20px;">
     <?php if ($error !== ""): ?>
-        <p style="color: red;"><b><?= htmlspecialchars($error) ?></b></p>
+        <div class="alert alert-error"><b><?= htmlspecialchars($error) ?></b></div>
     <?php endif; ?>
     <?php if ($success !== ""): ?>
-        <p style="color: green;"><b><?= htmlspecialchars($success) ?></b></p>
+        <div class="alert alert-success"><b><?= htmlspecialchars($success) ?></b></div>
     <?php endif; ?>
 
     <!-- Filter applicants by job -->
@@ -282,5 +278,5 @@ $applicants = $stmtApps->get_result();
             <?php endwhile; ?>
         </table>
     <?php endif; ?>
-</body>
-</html>
+</div>
+<?php render_app_end(); ?>

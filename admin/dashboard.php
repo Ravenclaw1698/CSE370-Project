@@ -1,10 +1,7 @@
 <?php
-require_once "../config/db.php";
-
-if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
-    header("Location: ../auth/login.php");
-    exit;
-}
+require_once "../includes/auth_check.php";
+require_once "../includes/layout.php";
+requireRole("admin");
 
 // Fetch live report for this Branch Admin's branch (Requirement #10)
 $adminId = $_SESSION["user_id"];
@@ -17,28 +14,80 @@ $stmt = $conn->prepare("
 $stmt->bind_param("i", $adminId);
 $stmt->execute();
 $report = $stmt->get_result()->fetch_assoc();
+
+render_app_start(
+    "Branch Overview",
+    $report["Branch_Name"] . " · " . $report["District"] . " District",
+    "dashboard",
+    $conn
+);
 ?>
-<!DOCTYPE html>
-<html>
-<head><title>Branch Admin Dashboard</title></head>
-<body>
-    <h1>Welcome, <?= htmlspecialchars($_SESSION["name"]) ?> (Branch Admin)</h1>
+<section class="kpi-grid">
+    <div class="kpi-card featured">
+        <div class="kpi-label"><span>Available Fund</span></div>
+        <div class="kpi-value">৳<?= number_format((float)$report["AvailableFund"], 2) ?></div>
+        <div class="kpi-sub">Live branch cash liquidity</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label"><span>Total Expenses</span></div>
+        <div class="kpi-value">৳<?= number_format((float)$report["TotalExpenses"], 2) ?></div>
+        <div class="kpi-sub">Recorded branch operating costs</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label"><span>Active Loans</span></div>
+        <div class="kpi-value"><?= (int)$report["ActiveLoans"] ?></div>
+        <div class="kpi-sub"><?= (int)$report["OverdueLoans"] ?> with overdue installments</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label"><span>Overdue Rate</span></div>
+        <div class="kpi-value"><?= number_format((float)$report["OverdueInstallmentRatePct"], 2) ?>%</div>
+        <div class="progress-track">
+            <div class="progress-fill" style="width:<?= min(100, max(0, (float)$report["OverdueInstallmentRatePct"])) ?>%;background:<?= ((float)$report["OverdueInstallmentRatePct"] > 0 ? 'var(--error)' : 'var(--success)') ?>;"></div>
+        </div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label"><span>Hired Beneficiaries</span></div>
+        <div class="kpi-value"><?= (int)$report["HiredBeneficiaries"] ?></div>
+        <div class="kpi-sub">Placed with partner employers</div>
+    </div>
+</section>
 
-    <!-- NEW: Links to Detailed Reports & Branch Expenses -->
-    <a href="reports.php">Detailed Financial &amp; Placement Reports</a> |
-    <a href="expenses.php">Branch Expenses</a> |
-    <a href="loans.php">Loan Approvals & Schedules</a> |
-    <a href="installments.php">Installment Payments & Fines</a> |
-
-    <a href="../auth/logout.php">Logout</a>
-
-    <h2><?= htmlspecialchars($report["Branch_Name"]) ?> — Live Report</h2>
-    <ul>
-        <li>Available Fund: <?= $report["AvailableFund"] ?></li>
-        <li>Total Expenses: <?= $report["TotalExpenses"] ?></li>
-        <li>Active Loans: <?= $report["ActiveLoans"] ?></li>
-        <li>Overdue Installment Rate: <?= $report["OverdueInstallmentRatePct"] ?>%</li>
-        <li>Hired Beneficiaries: <?= $report["HiredBeneficiaries"] ?></li>
-    </ul>
-</body>
-</html>
+<section class="bento-card">
+    <div class="bento-card-head">
+        <div>
+            <h2>Quick Branch Actions</h2>
+            <p class="bento-card-desc">Jump directly into loan approvals, installment collection, expenses, or full reports.</p>
+        </div>
+    </div>
+    <div class="two-col-grid">
+        <div class="item-row">
+            <div>
+                <div class="item-row-title">Loan Approvals &amp; Schedules</div>
+                <div class="item-row-meta">Review co-guarantors &amp; disburse pending loans</div>
+            </div>
+            <a href="loans.php" class="btn btn-sm">Open &rarr;</a>
+        </div>
+        <div class="item-row">
+            <div>
+                <div class="item-row-title">Installment Payments &amp; Late Fines</div>
+                <div class="item-row-meta">Record full/partial repayments and assess overdue penalties</div>
+            </div>
+            <a href="installments.php" class="btn btn-sm">Open &rarr;</a>
+        </div>
+        <div class="item-row">
+            <div>
+                <div class="item-row-title">Branch Expenses</div>
+                <div class="item-row-meta">Log rent, field transport, utilities &amp; audit cash balance</div>
+            </div>
+            <a href="expenses.php" class="btn btn-secondary btn-sm">Open &rarr;</a>
+        </div>
+        <div class="item-row">
+            <div>
+                <div class="item-row-title">Detailed Financial &amp; Placement Reports</div>
+                <div class="item-row-meta">Portfolio breakdown, overdue watchlist &amp; hiring funnel</div>
+            </div>
+            <a href="reports.php" class="btn btn-secondary btn-sm">Open &rarr;</a>
+        </div>
+    </div>
+</section>
+<?php render_app_end(); ?>

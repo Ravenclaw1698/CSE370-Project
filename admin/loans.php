@@ -1,5 +1,6 @@
 <?php
 require_once "../includes/auth_check.php";
+require_once "../includes/layout.php";
 requireRole("admin");
 
 $adminId = $_SESSION["user_id"];
@@ -151,43 +152,43 @@ if ($viewLoanId > 0) {
         $installments = $stmtInst->get_result();
     }
 }
+render_app_start(
+    "Loan Approvals & Schedules",
+    $report["Branch_Name"] . " · Review guarantors & disburse pending loans",
+    "loans",
+    $conn
+);
 ?>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Loan Approvals &amp; Schedules</title>
-</head>
-<body>
-    <h1>Loan Approvals &amp; Installment Schedules</h1>
-    <p>
-        Logged in as: <b><?= htmlspecialchars($_SESSION["name"]) ?></b> (Branch Admin) |
-        <a href="dashboard.php">Back to Dashboard</a> |
-        <a href="reports.php">Reports</a> |
-        <a href="expenses.php">Expenses</a> |
-        <a href="../auth/logout.php">Logout</a>
-    </p>
-
+<div class="page-content" style="display:flex;flex-direction:column;gap:20px;">
     <?php if ($success != ""): ?>
-        <p style="color: green;"><b><?= htmlspecialchars($success) ?></b></p>
+        <div class="alert alert-success"><b><?= htmlspecialchars($success) ?></b></div>
     <?php endif; ?>
     <?php if ($error != ""): ?>
-        <p style="color: red;"><b><?= htmlspecialchars($error) ?></b></p>
+        <div class="alert alert-error"><b><?= htmlspecialchars($error) ?></b></div>
     <?php endif; ?>
 
-    <h2><?= htmlspecialchars($report["Branch_Name"]) ?> — Live Fund Status</h2>
-    <ul>
-        <li>Available Fund: <b><?= $report["AvailableFund"] ?></b></li>
-        <li>Active Loans: <b><?= $report["ActiveLoans"] ?></b></li>
-        <li>Overdue Installment Rate: <b><?= $report["OverdueInstallmentRatePct"] ?>%</b></li>
-    </ul>
+    <section class="kpi-grid">
+        <div class="kpi-card featured">
+            <div class="kpi-label"><span>Available Fund</span></div>
+            <div class="kpi-value">৳<?= number_format((float)$report["AvailableFund"], 2) ?></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label"><span>Active Loans</span></div>
+            <div class="kpi-value"><?= (int)$report["ActiveLoans"] ?></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label"><span>Overdue Rate</span></div>
+            <div class="kpi-value"><?= number_format((float)$report["OverdueInstallmentRatePct"], 2) ?>%</div>
+        </div>
+    </section>
 
-    <!-- Simple Lab 1 LIKE search form -->
-    <form method="GET">
-        <label>Search Borrower Name:
-            <input type="text" name="search" value="<?= htmlspecialchars($search) ?>">
+    <!-- Search form -->
+    <form method="GET" class="bento-card form-inline" style="padding:16px 20px;">
+        <label>Search Borrower Name
+            <input type="text" name="search" placeholder="Type first or last name..." value="<?= htmlspecialchars($search) ?>">
         </label>
-        <button type="submit">Search</button>
-        <a href="loans.php">Clear</a>
+        <button type="submit" class="btn">Search</button>
+        <a href="loans.php" class="btn btn-secondary">Clear</a>
     </form>
 
     <h2>Pending Loan Applications</h2>
@@ -318,5 +319,5 @@ if ($viewLoanId > 0) {
             </table>
         <?php endif; ?>
     <?php endif; ?>
-</body>
-</html>
+</div>
+<?php render_app_end(); ?>
