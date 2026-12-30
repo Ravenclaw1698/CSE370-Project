@@ -1,0 +1,2461 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [ 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R ] /Count 11 >>
+endobj
+6 0 obj
+<< /Length 4188 >>
+stream
+q
+0.110 0.350 0.640 RG
+2.40 w
+341.64 713.89 m
+341.64 738.19 321.94 757.89 297.64 757.89 c
+273.34 757.89 253.64 738.19 253.64 713.89 c
+253.64 689.59 273.34 669.89 297.64 669.89 c
+321.94 669.89 341.64 689.59 341.64 713.89 c S
+Q
+q
+0.080 0.120 0.220 rg
+BT /F2 17.00 Tf 273.56 720.29 Td (BRAC) Tj ET
+Q
+q
+0.080 0.120 0.220 rg
+BT /F1 9.80 Tf 268.24 707.05 Td (UNIVERSITY) Tj ET
+Q
+q
+0.110 0.350 0.640 RG
+1.60 w
+275.64 697.89 m 319.64 697.89 l S
+Q
+q
+0.080 0.120 0.220 RG
+1.60 w
+282.64 692.89 m 312.64 692.89 l S
+Q
+q
+0.250 0.250 0.300 rg
+BT /F1 9.50 Tf 235.90 650.29 Td (I n s p i r i n g   E x c e l l e n c e) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 15.00 Tf 208.27 605.89 Td (CSE370 : Database Systems) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 14.50 Tf 251.54 584.29 Td (Project Report) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 13.00 Tf 106.81 561.49 Td (Project Title : NGO-Microfinance & Skill-Based Employment Portal) Tj ET
+Q
+q
+0.250 0.250 0.320 rg
+BT /F3 12.00 Tf 261.48 544.29 Td (\(Uddog Portal\)) Tj ET
+Q
+q
+0.960 0.960 0.970 rg
+0.150 0.150 0.180 RG
+0.80 w
+62.00 491.89 471.28 22.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.50 Tf 176.89 499.49 Td (Group No : [__], CSE370 Lab Section : [__], Fall 2026) Tj ET
+Q
+q
+0.960 0.960 0.970 rg
+0.150 0.150 0.180 RG
+0.80 w
+62.00 469.89 471.28 22.00 re B
+Q
+q
+0.150 0.150 0.180 RG
+0.80 w
+62.00 469.89 90.00 22.00 re S
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.80 Tf 101.56 478.05 Td (ID) Tj ET
+Q
+q
+0.150 0.150 0.180 RG
+0.80 w
+152.00 469.89 95.00 22.00 re S
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.80 Tf 187.25 478.05 Td (Name) Tj ET
+Q
+q
+0.150 0.150 0.180 RG
+0.80 w
+247.00 469.89 286.28 22.00 re S
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.80 Tf 362.64 478.05 Td (Contribution) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+62.00 410.29 90.00 59.60 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.20 Tf 82.28 457.53 Td ([Shishir's ID]) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+152.00 410.29 95.00 59.60 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.20 Tf 158.00 457.53 Td (Shishir) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+247.00 410.29 286.28 59.60 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.20 Tf 253.00 457.53 Td (Database schema & SQL logic foundation \(schema.sql, 02_logic.sql,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.20 Tf 253.00 445.13 Td (03_seed.sql\); User Accounts & NID KYC Verification \(#1\);) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.20 Tf 253.00 432.73 Td (Officer-Verified Skills \(#6\); Branch Financial & Job Placement Reports +) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.20 Tf 253.00 420.33 Td (Expenses \(#10\); Unified Frontend Design System & Auth/Landing UI) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+62.00 363.09 90.00 47.20 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.20 Tf 83.56 397.93 Td ([Lagno's ID]) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+152.00 363.09 95.00 47.20 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.20 Tf 158.00 397.93 Td (Lagno) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+247.00 363.09 286.28 47.20 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.20 Tf 253.00 397.93 Td (Peer Lending Groups & Co-Guarantors \(#2\); Loan Approval &) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.20 Tf 253.00 385.53 Td (Automated Installment Schedules \(#3\); Installment Payments & Late) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.20 Tf 253.00 373.13 Td (Fines \(#4\); Mandatory Micro-Savings & Collateral Balance Locking \(#5\)) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+62.00 315.89 90.00 47.20 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.20 Tf 88.67 350.73 Td ([Jim's ID]) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+152.00 315.89 95.00 47.20 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.20 Tf 158.00 350.73 Td (Jim) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+247.00 315.89 286.28 47.20 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.20 Tf 253.00 350.73 Td (Skill-Matched Jobs & Automatic Seat Limits \(#7\); Interview & Hiring) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.20 Tf 253.00 338.33 Td (Pipeline with Duplicate Prevention \(#8\); Salary-Linked Loan Repayment) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.20 Tf 253.00 325.93 Td (& Automatic Savings Deposits \(#9\)) Tj ET
+Q
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 5332 >>
+stream
+q
+0.060 0.060 0.080 rg
+BT /F2 14.00 Tf 244.36 766.69 Td (Table of Contents) Tj ET
+Q
+q
+0.960 0.960 0.970 rg
+0.150 0.150 0.180 RG
+0.80 w
+96.64 719.89 68.00 28.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.50 Tf 106.58 730.49 Td (Section No) Tj ET
+Q
+q
+0.960 0.960 0.970 rg
+0.150 0.150 0.180 RG
+0.80 w
+164.64 719.89 260.00 28.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.50 Tf 276.56 730.49 Td (Content) Tj ET
+Q
+q
+0.960 0.960 0.970 rg
+0.150 0.150 0.180 RG
+0.80 w
+424.64 719.89 74.00 28.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.50 Tf 443.12 730.49 Td (Page No) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+96.64 695.89 68.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 128.01 703.99 Td (1) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.64 695.89 260.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 174.64 703.99 Td (Introduction) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+424.64 695.89 74.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 459.01 703.99 Td (3) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+96.64 671.89 68.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 128.01 679.99 Td (2) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.64 671.89 260.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 174.64 679.99 Td (Project Features) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+424.64 671.89 74.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 459.01 679.99 Td (3) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+96.64 647.89 68.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 128.01 655.99 Td (3) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.64 647.89 260.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 174.64 655.99 Td (ER/EER Diagram) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+424.64 647.89 74.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 459.01 655.99 Td (5) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+96.64 623.89 68.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 128.01 631.99 Td (4) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.64 623.89 260.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 174.64 631.99 Td (Schema Diagram) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+424.64 623.89 74.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 459.01 631.99 Td (6) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+96.64 599.89 68.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 128.01 607.99 Td (5) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.64 599.89 260.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 174.64 607.99 Td (Normalization) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+424.64 599.89 74.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 459.01 607.99 Td (7) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+96.64 575.89 68.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 128.01 583.99 Td (6) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.64 575.89 260.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 174.64 583.99 Td (Frontend Development) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+424.64 575.89 74.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 459.01 583.99 Td (9) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+96.64 551.89 68.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 128.01 559.99 Td (7) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.64 551.89 260.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 174.64 559.99 Td (Backend Development) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+424.64 551.89 74.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 456.39 559.99 Td (10) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+96.64 527.89 68.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 128.01 535.99 Td (8) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.64 527.89 260.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 174.64 535.99 Td (Source Code Repository) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+424.64 527.89 74.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 456.39 535.99 Td (11) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+96.64 503.89 68.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 128.01 511.99 Td (9) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.64 503.89 260.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 174.64 511.99 Td (Conclusion) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+424.64 503.89 74.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 456.39 511.99 Td (11) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+96.64 479.89 68.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 125.39 487.99 Td (10) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.64 479.89 260.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 174.64 487.99 Td (References) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+424.64 479.89 74.00 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.50 Tf 456.39 487.99 Td (11) Tj ET
+Q
+q
+0.150 0.150 0.180 rg
+BT /F1 10.50 Tf 295.01 27.60 Td (2) Tj ET
+Q
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 5980 >>
+stream
+q
+0.060 0.060 0.080 rg
+BT /F2 14.00 Tf 259.52 766.69 Td (Introduction) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 743.49 Td (Microfinance programs run by non-governmental organizations \(NGOs\) play a vital role in helping low-income) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 728.69 Td (households access working capital, build savings habits, and overcome financial exclusion. However,) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 713.89 Td (traditional microfinance operations often suffer from two critical gaps: \(1\) manual record-keeping for peer) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 699.09 Td (guarantees, savings collateral, and overdue installment penalties leads to errors and higher default rates, and \(2\)) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 684.29 Td (borrowers receive loans without structured pathways to verifiable employment, making consistent loan) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 669.49 Td (repayment difficult.) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 646.69 Td (The NGO-Microfinance & Skill-Based Employment Portal \(Uddog Portal\) is a relational database-driven web) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 631.89 Td (application designed to bridge peer microfinance with officer-verified skill-based employment on one unified) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 617.09 Td (platform. The system supports four distinct user roles - Branch Admins, Field Officers, Beneficiaries, and) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 602.29 Td (Employers - operating across multiple regional NGO branches.) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 579.49 Td (Before a beneficiary can request a loan or apply for a job, a Field Officer must verify their National ID \(KYC\).) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 564.69 Td (Verified beneficiaries form local peer lending groups where two active peers with no overdue payments) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 549.89 Td (co-guarantee each loan by automatically locking 10% of the loan principal in their micro-savings accounts.) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 535.09 Td (When a Branch Admin approves and disburses a loan, the branch cash fund is deducted atomically and weekly) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 520.29 Td (repayment schedules are automatically generated. Simultaneously, Field Officers assess and verify work skills) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 505.49 Td (so employers can post skill-matched vacancies that automatically close once all seats are filled. Finally,) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 490.69 Td (monthly salary disbursement through the portal automatically deducts due loan installments and credits) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 475.89 Td (micro-savings in a single ACID transaction, while Branch Admins monitor real-time financial health and hiring) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 461.09 Td (outcomes through live SQL views.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 14.00 Tf 248.08 429.49 Td (Project Features) Tj ET
+Q
+q
+0.960 0.960 0.970 rg
+0.150 0.150 0.180 RG
+0.80 w
+62.00 390.69 102.00 24.00 re B
+Q
+q
+0.960 0.960 0.970 rg
+0.150 0.150 0.180 RG
+0.80 w
+164.00 390.69 369.28 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.00 Tf 92.45 399.69 Td (ID, Name) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.00 Tf 291.30 399.69 Td (Features [3-4 per member]) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.80 w
+62.00 247.49 102.00 143.20 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.30 Tf 67.50 377.05 Td ([Shishir's ID],) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.30 Tf 67.50 364.55 Td (Shishir) Tj ET
+Q
+q
+0.985 0.985 0.990 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.00 346.89 38.00 43.80 re B
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+202.00 346.89 331.28 43.80 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.00 Tf 175.38 378.29 Td (Ft 1) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 379.29 Td (User Accounts & National ID \(KYC\) Verification: Registration and role-based login for) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 367.49 Td (all 4 roles via disjoint specialization \(USER -> role subtype tables\), plus Field Officer) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 355.69 Td (KYC verification enforced by database triggers before loans or job applications.) Tj ET
+Q
+q
+0.985 0.985 0.990 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.00 303.09 38.00 43.80 re B
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+202.00 303.09 331.28 43.80 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.00 Tf 175.38 334.49 Td (Ft 2) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 335.49 Td (Officer-Verified Work Skills: Beneficiaries add work skills and claimed proficiency to) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 323.69 Td (BENEFICIARY_SKILL, while Field Officers assess proficiency and mark skills) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 311.89 Td (Verified so employers can trust candidate qualifications.) Tj ET
+Q
+q
+0.985 0.985 0.990 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.00 247.49 38.00 55.60 re B
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+202.00 247.49 331.28 55.60 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.00 Tf 175.38 290.69 Td (Ft 3) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 291.69 Td (Branch Financial & Job Placement Reports \(with Expenses\): Branch Admins log) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 279.89 Td (operating expenses atomically against BRANCH.AvailableFund and view live reports) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 268.09 Td (via v_branch_report covering cash balance, overdue loan rates, hiring funnel, and hired) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 256.29 Td (beneficiaries.) Tj ET
+Q
+q
+0.150 0.150 0.180 rg
+BT /F1 10.50 Tf 295.01 27.60 Td (3) Tj ET
+Q
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 5611 >>
+stream
+q
+0.960 0.960 0.970 rg
+0.150 0.150 0.180 RG
+0.80 w
+62.00 753.89 102.00 24.00 re B
+Q
+q
+0.960 0.960 0.970 rg
+0.150 0.150 0.180 RG
+0.80 w
+164.00 753.89 369.28 24.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.00 Tf 92.45 762.89 Td (ID, Name) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.00 Tf 291.30 762.89 Td (Features [3-4 per member]) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.80 w
+62.00 566.89 102.00 187.00 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.30 Tf 67.50 740.25 Td ([Lagno's ID],) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.30 Tf 67.50 727.75 Td (Lagno) Tj ET
+Q
+q
+0.985 0.985 0.990 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.00 710.09 38.00 43.80 re B
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+202.00 710.09 331.28 43.80 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.00 Tf 175.38 741.49 Td (Ft 1) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 742.49 Td (Peer Lending Groups & Co-Guarantors: Beneficiaries form local lending groups) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 730.69 Td (\(LENDING_GROUP\) and nominate at least 2 active group peers with no overdue) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 718.89 Td (payments as co-guarantors \(LOAN_GUARANTOR\), enforced by trigger.) Tj ET
+Q
+q
+0.985 0.985 0.990 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.00 666.29 38.00 43.80 re B
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+202.00 666.29 331.28 43.80 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.00 Tf 175.38 697.69 Td (Ft 2) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 698.69 Td (Loan Approval & Installment Schedule: Branch Admins approve and disburse pending) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 686.89 Td (loans via sp_approve_and_disburse_loan, atomically deducting) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 675.09 Td (BRANCH.AvailableFund and auto-generating weekly INSTALLMENT schedules.) Tj ET
+Q
+q
+0.985 0.985 0.990 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.00 622.49 38.00 43.80 re B
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+202.00 622.49 331.28 43.80 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.00 Tf 175.38 653.89 Td (Ft 3) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 654.89 Td (Installment Payments & Late Fines: Staff record full or partial payments via) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 643.09 Td (sp_record_installment_payment \(auto-completing fully paid loans and unlocking peer) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 631.29 Td (collateral\) and apply percentage fines on missed due dates via sp_apply_late_fines.) Tj ET
+Q
+q
+0.985 0.985 0.990 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.00 566.89 38.00 55.60 re B
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+202.00 566.89 331.28 55.60 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.00 Tf 175.38 610.09 Td (Ft 4) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 611.09 Td (Mandatory Micro-Savings & Balance Locking: Beneficiaries hold >= 10% of requested) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 599.29 Td (loan amount in SAVINGS_ACCOUNT, log deposits/withdrawals in) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 587.49 Td (SAVINGS_TRANSACTION, and have 10% guarantor collateral locked via CHECK) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 575.69 Td (constraints and triggers.) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.80 w
+62.00 435.49 102.00 131.40 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.30 Tf 67.50 553.25 Td ([Jim's ID],) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.30 Tf 67.50 540.75 Td (Jim) Tj ET
+Q
+q
+0.985 0.985 0.990 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.00 523.09 38.00 43.80 re B
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+202.00 523.09 331.28 43.80 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.00 Tf 175.38 554.49 Td (Ft 1) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 555.49 Td (Skill-Matched Jobs & Seat Limits: Employers post jobs with required skills and) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 543.69 Td (minimum proficiency \(JOB_POSTING, JOB_SKILL\); verified beneficiaries match via) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 531.89 Td (v_skill_matched_jobs, and trg_auto_close_job_on_hire auto-closes filled jobs.) Tj ET
+Q
+q
+0.985 0.985 0.990 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.00 479.29 38.00 43.80 re B
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+202.00 479.29 331.28 43.80 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.00 Tf 175.38 510.69 Td (Ft 2) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 511.69 Td (Interview & Hiring Pipeline: Employers shortlist applicants, schedule interviews, record) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 499.89 Td (scores, and move candidates across hiring stages \(APPLICATION\) while composite PK) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 488.09 Td (\(BeneficiaryUserID, JobID\) prevents duplicate applications.) Tj ET
+Q
+q
+0.985 0.985 0.990 rg
+0.200 0.200 0.240 RG
+0.70 w
+164.00 435.49 38.00 43.80 re B
+Q
+q
+1.000 1.000 1.000 rg
+0.200 0.200 0.240 RG
+0.70 w
+202.00 435.49 331.28 43.80 re B
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 9.00 Tf 175.38 466.89 Td (Ft 3) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 467.89 Td (Salary-Linked Loan Repayment & Savings: Employers disburse monthly payroll via) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 456.09 Td (sp_disburse_payroll, atomically deducting up to 30% of gross salary toward active due) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 9.00 Tf 207.50 444.29 Td (loan installments, crediting savings \(Salary_Credit\), and generating employee slips.) Tj ET
+Q
+q
+0.150 0.150 0.180 rg
+BT /F1 10.50 Tf 295.01 27.60 Td (4) Tj ET
+Q
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 2953 >>
+stream
+q
+0.060 0.060 0.080 rg
+BT /F2 14.00 Tf 243.39 766.69 Td (ER/EER Diagram) Tj ET
+Q
+q
+0.985 0.985 0.990 rg
+0.650 0.650 0.700 RG
+0.80 w
+[4 3] 0 d
+62.00 421.89 471.28 330.00 re B
+Q
+q
+0.450 0.450 0.520 rg
+BT /F2 12.00 Tf 183.82 592.29 Td ([ Insert Full ER/EER Diagram Image Here ]) Tj ET
+Q
+q
+0.520 0.520 0.580 rg
+BT /F3 9.50 Tf 135.90 574.29 Td (Replace this placeholder box with your EER diagram export before final submission.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 11.50 Tf 62.00 390.69 Td (Summary of EER Modeling Choices) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 374.23 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 374.23 Td (Disjoint Specialization \(d\):) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 194.72 374.23 Td (Superclass USER specializes disjointly into four role entities:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 360.03 Td (BRANCH_ADMIN, FIELD_OFFICER, BENEFICIARY, and EMPLOYER.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 342.63 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 342.63 Td (Composite & Multivalued Attributes:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 242.59 342.63 Td (Composite attribute Name is flattened into FirstName and LastName;) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 328.43 Td (multivalued Phone is separated into USER_PHONE.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 311.03 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 311.03 Td (Weak Entities:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 143.43 311.03 Td (INSTALLMENT \(identifying owner: LOAN; partial key: InstallmentNo\) and) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 296.83 Td (SAVINGS_TRANSACTION \(owner: SAVINGS_ACCOUNT; partial key: TXN_No\) participate totally with) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 282.63 Td (their owners.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 265.23 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 265.23 Td (Derived Attributes:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 163.81 265.23 Td (Available_Balance \(Current_Balance - LockedAmount\) and Total_Payable are modeled) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 251.03 Td (as derived attributes computed dynamically via SQL views and queries.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 233.63 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 233.63 Td (M:N & Associative Relationships:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 226.15 233.63 Td (GUARANTEES \(LOAN_GUARANTOR\), REQUIRES \(JOB_SKILL\),) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 219.43 Td (BENEFICIARY_SKILL, and APPLICATION capture domain relationship attributes such as) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 205.23 Td (Min_Proficiency, VerificationStatus, Interview_Time, and Interview_Score.) Tj ET
+Q
+q
+0.150 0.150 0.180 rg
+BT /F1 10.50 Tf 295.01 27.60 Td (5) Tj ET
+Q
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 7868 >>
+stream
+q
+0.060 0.060 0.080 rg
+BT /F2 14.00 Tf 246.12 766.69 Td (Schema Diagram) Tj ET
+Q
+q
+0.985 0.985 0.990 rg
+0.650 0.650 0.700 RG
+0.80 w
+[4 3] 0 d
+62.00 571.89 471.28 180.00 re B
+Q
+q
+0.450 0.450 0.520 rg
+BT /F2 12.00 Tf 146.00 664.29 Td ([ Insert 20-Table Relational Schema Diagram Image Here ]) Tj ET
+Q
+q
+0.520 0.520 0.580 rg
+BT /F3 9.50 Tf 157.28 648.29 Td (Replace this placeholder box with your relational schema diagram export.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 11.50 Tf 62.00 550.69 Td (Converted Relational Schema \(20 InnoDB Tables\)) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 535.67 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 535.67 Td (1. USER:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 107.70 535.67 Td (\(PK: UserID\), FirstName, LastName, Email [UNIQUE], Password, CreatedAt) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 523.07 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 523.07 Td (2. USER_PHONE:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 141.77 523.07 Td (\(PK: UserID [FK->USER], Phone\)) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 510.47 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 510.47 Td (3. BRANCH:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 121.69 510.47 Td (\(PK: BranchID\), Branch_Name, District, AvailableFund [CHECK >= 0]) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 497.87 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 497.87 Td (4. BRANCH_ADMIN:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 155.29 497.87 Td (\(PK: UserID [FK->USER]\), BranchID [UNIQUE, FK->BRANCH], AdminCode [UNIQUE], AppointedDate) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 485.27 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 485.27 Td (5. FIELD_OFFICER:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 152.97 485.27 Td (\(PK: UserID [FK->USER]\), BranchID [FK->BRANCH], OfficerCode [UNIQUE], AssignedZone) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 472.67 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 472.67 Td (6. LENDING_GROUP:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 159.03 472.67 Td (\(PK: GroupID\), BranchID [FK->BRANCH], GroupName, FormedDate, Group_Status) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 460.07 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 460.07 Td (7. BENEFICIARY:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 144.10 460.07 Td (\(PK: UserID [FK->USER]\), BranchID [FK->BRANCH], GroupID [FK->LENDING_GROUP],) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 72.00 449.47 Td (VerifiedBy_OfficerID [FK->FIELD_OFFICER], NID [UNIQUE], DateOfBirth, Household_Income, KYC_Status,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 72.00 438.87 Td (KYC_Verified_Date, JoinedDate) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 426.27 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 426.27 Td (8. EMPLOYER:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 133.83 426.27 Td (\(PK: UserID [FK->USER]\), CompanyName, Trade_License [UNIQUE], IndustrySector, Company_Address) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 413.67 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 413.67 Td (9. BRANCH_EXPENSE:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 164.64 413.67 Td (\(PK: ExpenseID\), BranchID [FK->BRANCH], RecordedBy_AdminID [FK->BRANCH_ADMIN],) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 72.00 403.07 Td (Category, Amount, ExpenseDate, Description) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 390.47 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 390.47 Td (10. LOAN:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 113.76 390.47 Td (\(PK: LoanID\), BeneficiaryUserID [FK->BENEFICIARY], BranchID [FK->BRANCH], ApprovedBy_AdminID) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 72.00 379.87 Td ([FK->BRANCH_ADMIN], PrincipalAmount, InterestRate, Tenure_Weeks, Purpose, LoanStatus, AppliedDate, DisbursedDate) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 367.27 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 367.27 Td (11. LOAN_GUARANTOR:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 173.03 367.27 Td (\(PK: LoanID [FK->LOAN], Guarantor_BeneficiaryID [FK->BENEFICIARY]\)) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 354.67 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 354.67 Td (12. INSTALLMENT:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 151.57 354.67 Td (\(PK: LoanID [FK->LOAN], InstallmentNo\), CollectedBy_OfficerID [FK->FIELD_OFFICER], DueDate,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 72.00 344.07 Td (PrincipalDue, InterestDue, AmountPaid, LatePenalty, Payment_Status, PaidDate) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 331.47 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 331.47 Td (13. SAVINGS_ACCOUNT:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 173.50 331.47 Td (\(PK: AccountID\), BeneficiaryUserID [UNIQUE, FK->BENEFICIARY], Current_Balance,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 72.00 320.87 Td (LockedAmount [CHECK <= Current_Balance], OpenedDate) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 308.27 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 308.27 Td (14. SAVINGS_TRANSACTION:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 193.10 308.27 Td (\(PK: AccountID [FK->SAVINGS_ACCOUNT], TXN_No\), TXN_Type, Amount,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 72.00 297.67 Td (TXN_Timestamp) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 285.07 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 285.07 Td (15. SKILL:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 115.18 285.07 Td (\(PK: SkillID\), SkillName [UNIQUE], Category) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 272.47 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 272.47 Td (16. BENEFICIARY_SKILL:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 178.18 272.47 Td (\(PK: BeneficiaryUserID [FK->BENEFICIARY], SkillID [FK->SKILL]\), AssessedBy_OfficerID) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 72.00 261.87 Td ([FK->FIELD_OFFICER], Proficiency_Level, VerificationStatus, AssessedDate) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 249.27 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 249.27 Td (17. JOB_POSTING:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 147.84 249.27 Td (\(PK: JobID\), EmployerUserID [FK->EMPLOYER], Title, Salary, Vacancies, HiredCount [CHECK <=) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 72.00 238.67 Td (Vacancies], Location, Status, PostedDate) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 226.07 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 226.07 Td (18. JOB_SKILL:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 135.71 226.07 Td (\(PK: JobID [FK->JOB_POSTING], SkillID [FK->SKILL]\), Min_Proficiency) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 213.47 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 213.47 Td (19. APPLICATION:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 148.30 213.47 Td (\(PK: BeneficiaryUserID [FK->BENEFICIARY], JobID [FK->JOB_POSTING]\), AppliedDate, StageStatus,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 72.00 202.87 Td (Interview_Time, Interview_Score) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 63.00 190.27 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 8.40 Tf 72.00 190.27 Td (20. PAYROLL_DISBURSEMENT:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 201.97 190.27 Td (\(PK: PayrollID\), EmployerUserID [FK->EMPLOYER], BeneficiaryUserID) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 72.00 179.67 Td ([FK->BENEFICIARY], LoanID [FK->LOAN], Pay_Month, Gross_Salary, Loan_Deduction, Savings_Deduction, Net_Paid,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 8.40 Tf 72.00 169.07 Td (DisbursedDate) Tj ET
+Q
+q
+0.150 0.150 0.180 rg
+BT /F1 10.50 Tf 295.01 27.60 Td (6) Tj ET
+Q
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 6262 >>
+stream
+q
+0.060 0.060 0.080 rg
+BT /F2 14.00 Tf 254.48 766.69 Td (Normalization) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 11.50 Tf 62.00 740.69 Td (a. First Normal Form \(1NF\) Analysis) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 723.99 Td (A relation is in First Normal Form \(1NF\) if every attribute holds only atomic \(indivisible\) values, there are no) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 709.19 Td (repeating groups or multivalued attributes, and every table has a primary key. Our converted relational schema) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 694.39 Td (is already in 1NF:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 671.83 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 671.83 Td (Atomic Attributes:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 160.98 671.83 Td (The composite attribute Name from the EER diagram was flattened into atomic columns) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 657.63 Td (FirstName and LastName in USER.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 640.23 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 640.23 Td (Multivalued Attributes Removed:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 225.87 640.23 Td (Multiple phone numbers per user are stored in a dedicated table) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 626.03 Td (USER_PHONE\(UserID, Phone\) rather than comma-separated strings inside USER.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 608.63 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 608.63 Td (No Repeating Groups:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 176.58 608.63 Td (Repeating schedules, transactions, guarantors, skills, and applications are decomposed) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 594.43 Td (into dedicated tables \(INSTALLMENT, SAVINGS_TRANSACTION, LOAN_GUARANTOR,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 580.23 Td (BENEFICIARY_SKILL, JOB_SKILL, APPLICATION\), each with an explicit primary key.) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F2 10.50 Tf 62.00 562.59 Td (Conclusion: All 20 tables satisfy 1NF; no further 1NF decomposition is required.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 11.50 Tf 62.00 536.99 Td (b. Second Normal Form \(2NF\) & Partial Functional Dependencies) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 520.29 Td (A relation is in Second Normal Form \(2NF\) if it is in 1NF and no non-prime attribute is partially functionally) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 505.49 Td (dependent on any proper subset of a candidate key.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 482.93 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 482.93 Td (13 Single-Attribute PK Tables:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 213.70 482.93 Td (USER, BRANCH, BRANCH_ADMIN, FIELD_OFFICER,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 468.73 Td (LENDING_GROUP, BENEFICIARY, EMPLOYER, BRANCH_EXPENSE, LOAN,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 454.53 Td (SAVINGS_ACCOUNT, SKILL, JOB_POSTING, and PAYROLL_DISBURSEMENT all have single-column) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 440.33 Td (primary keys, so partial dependencies are impossible. They are automatically in 2NF.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 422.93 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 422.93 Td (7 Composite-PK Tables Verified:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 223.32 422.93 Td (Every composite-key relation is verified individually:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 77.00 405.53 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 86.00 405.53 Td (USER_PHONE\(UserID, Phone\) & LOAN_GUARANTOR\(LoanID, Guarantor_BeneficiaryID\):) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 86.00 391.33 Td (All attributes are prime \(no non-prime attributes\), hence strictly in 2NF.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 77.00 373.93 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 86.00 373.93 Td (INSTALLMENT\(LoanID, InstallmentNo, ...\):) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 288.31 373.93 Td (DueDate, PrincipalDue, InterestDue, AmountPaid,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 86.00 359.73 Td (LatePenalty, Payment_Status, PaidDate, and CollectedBy_OfficerID depend on the full pair \(LoanID,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 86.00 345.53 Td (InstallmentNo\). Loan-level fields live in LOAN.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 77.00 328.13 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 86.00 328.13 Td (SAVINGS_TRANSACTION\(AccountID, TXN_No, ...\):) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 329.09 328.13 Td (TXN_Type, Amount, and TXN_Timestamp) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 86.00 313.93 Td (depend on both AccountID and TXN_No.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 77.00 296.53 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 86.00 296.53 Td (BENEFICIARY_SKILL\(BeneficiaryUserID, SkillID, ...\) & JOB_SKILL\(JobID, SkillID,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 86.00 282.33 Td (Min_Proficiency\):) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 86.00 268.13 Td (Proficiency, VerificationStatus, AssessedDate, and Min_Proficiency depend on both halves of each key;) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 86.00 253.93 Td (SkillName and Category live in SKILL.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 77.00 236.53 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 86.00 236.53 Td (APPLICATION\(BeneficiaryUserID, JobID, ...\):) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 296.77 236.53 Td (AppliedDate, StageStatus, Interview_Time, and) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 86.00 222.33 Td (Interview_Score depend on both applicant and job.) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F2 10.50 Tf 62.00 204.69 Td (Can there be any partial functional dependencies? No. Every non-prime attribute depends on the full) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F2 10.50 Tf 62.00 189.89 Td (primary key of its table, so the entire schema is in 2NF without further decomposition.) Tj ET
+Q
+q
+0.150 0.150 0.180 rg
+BT /F1 10.50 Tf 295.01 27.60 Td (7) Tj ET
+Q
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Length 3764 >>
+stream
+q
+0.060 0.060 0.080 rg
+BT /F2 11.50 Tf 62.00 768.69 Td (c. Third Normal Form \(3NF\) & Transitive Dependencies) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 751.99 Td (A relation is in Third Normal Form \(3NF\) if it is in 2NF and no non-prime attribute is transitively dependent on) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 737.19 Td (a candidate key \(for every non-trivial FD X -> A, either X is a superkey or A is a prime attribute\). Seventeen of) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 722.39 Td (our 20 tables are strictly in 3NF, and derived EER attributes \(Available_Balance and Total_Payable\) were) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 707.59 Td (omitted from base tables and exposed via SQL views \(v_savings_overview\).) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 684.79 Td (Can there be any transitive dependencies in our relational schema? A strict audit reveals three subtle potential) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 669.99 Td (transitive or derived dependencies, along with their exact 3NF decompositions and design rationale:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 647.43 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 647.43 Td (1. BENEFICIARY \(UserID -> GroupID -> BranchID\):) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 317.11 647.43 Td (Because each LENDING_GROUP belongs to one) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 633.23 Td (BRANCH \(GroupID -> BranchID\), a conditional transitive dependency arises when GroupID is non-null.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 619.03 Td (However, GroupID is nullable because newly registered beneficiaries belong to a branch before joining a) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 604.83 Td (group. Strict 3NF decomposition extracts group membership into) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 590.63 Td (GROUP_MEMBERSHIP\(BeneficiaryUserID, GroupID, JoinedDate\) while keeping BranchID in) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 576.43 Td (BENEFICIARY.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 559.03 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 559.03 Td (2. LOAN \(LoanID -> BeneficiaryUserID -> BranchID\):) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 318.80 559.03 Td (If borrowers never transfer branches, BranchID is) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 544.83 Td (transitively determined by BeneficiaryUserID. Strict 3NF omits BranchID from LOAN and joins via) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 530.63 Td (BENEFICIARY. In our implementation, BranchID is retained intentionally as an immutable historical record) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 516.43 Td (of which branch's AvailableFund disbursed the loan.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 499.03 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 499.03 Td (3. PAYROLL_DISBURSEMENT \({Gross_Salary, Loan_Deduction, Savings_Deduction} -> Net_Paid\):) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 484.83 Td (Net_Paid is computationally derived from three non-prime attributes \(Gross_Salary - Loan_Deduction -) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 470.63 Td (Savings_Deduction\). Strict 3NF removes Net_Paid from the table and computes it in a SQL VIEW or) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 456.43 Td (GENERATED column. Storing it inside PAYROLL_DISBURSEMENT provides a permanent salary-slip) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 442.23 Td (audit record controlled exclusively by sp_disburse_payroll.) Tj ET
+Q
+q
+0.150 0.150 0.180 rg
+BT /F1 10.50 Tf 295.01 27.60 Td (8) Tj ET
+Q
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 20 0 R >>
+endobj
+22 0 obj
+<< /Length 7070 >>
+stream
+q
+0.060 0.060 0.080 rg
+BT /F2 14.00 Tf 228.62 766.69 Td (Frontend Development) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 743.49 Td (The frontend of Uddog Portal is built with semantic HTML5, a unified custom CSS3 design system) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 728.69 Td (\(assets/style.css\), lightweight vanilla JavaScript \(assets/app.js\), and a reusable PHP workspace shell) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 713.89 Td (\(includes/layout.php\). Requiring zero external build tools, the interface runs natively on XAMPP while) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 699.09 Td (providing a cohesive modern editorial and Bento workspace aesthetic across all 19 PHP pages.) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 676.29 Td (Key frontend highlights include Inter and JetBrains Mono typography with tabular numerals for financial) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 661.49 Td (figures, persistent Light/Dark mode switching via localStorage, a split-screen authentication layout \(with) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 646.69 Td (segmented Sign in / Create account tabs, show/hide password toggle, Caps Lock warning, live 4-bar password) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 631.89 Td (strength meter, and 1-click demo role chips\), an interactive 4-tab Bento Workspace preview on index.php,) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 617.09 Td (responsive left workspace sidebars with live pending count badges, and automatic color-coded status pills) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 602.29 Td (across all tables.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 11.50 Tf 62.00 568.69 Td (Contribution of ID : [Shishir's ID], Name : Shishir) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 552.23 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 552.23 Td (Unified Design System & Shell:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 215.12 552.23 Td (Created assets/style.css, assets/app.js, and includes/layout.php providing the) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 538.03 Td (Bento sidebar shell, live MySQL count badges, KPI metric cards, theme toggle, responsive table wrappers,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 523.83 Td (and automatic status badge hydration for all 4 roles.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 506.43 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 506.43 Td (Landing & Split-Screen Auth UI:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 224.20 506.43 Td (Built the interactive 4-tab Bento showcase landing page \(index.php\) and) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 492.23 Td (split-screen Kestrel-inspired auth pages \(auth/login.php, auth/register.php\) with role-dynamic form sections) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 478.03 Td (and live MySQL liquidity panels.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 460.63 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 460.63 Td (Admin, Officer & Skills Pages:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 213.13 460.63 Td (Built UI views for Branch Admin Overview \(admin/dashboard.php\), Live) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 446.43 Td (Financial & Placement Reports \(admin/reports.php\), Branch Expenses \(admin/expenses.php\), Field Officer) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 432.23 Td (Verification Queue \(officer/dashboard.php\), and Beneficiary Skills \(beneficiary/skills.php\).) Tj ET
+Q
+q
+0.450 0.450 0.520 rg
+BT /F3 9.20 Tf 62.00 415.63 Td ([Attach screenshots of Landing Page, Split-Screen Login, Officer Verification Queue, and Admin Live Reports here]) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 11.50 Tf 62.00 380.99 Td (Contribution of ID : [Lagno's ID], Name : Lagno) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 364.53 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 364.53 Td (Beneficiary Lending & Savings UI:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 231.56 364.53 Td (Built beneficiary/loans.php \(lending group member table, loan) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 350.33 Td (application form, inline co-guarantor dropdowns\) and beneficiary/savings.php \(savings KPI cards,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 336.13 Td (deposit/withdraw forms, active collateral lock breakdown, and date/type filtered transaction logs\).) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 318.73 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 318.73 Td (Admin Microfinance Operations UI:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 238.06 318.73 Td (Built admin/loans.php \(borrower search bar, pending loan approval) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 304.53 Td (queue, guarantor & installment schedule viewer\) and admin/installments.php \(late-fine assessment form,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 290.33 Td (installment summary, multi-filter table, and inline payment collection forms\).) Tj ET
+Q
+q
+0.450 0.450 0.520 rg
+BT /F3 9.20 Tf 62.00 273.73 Td ([Attach screenshots of Beneficiary Loans, Micro-Savings, Admin Loan Approvals, and Installments & Late Fines here]) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 11.50 Tf 62.00 239.09 Td (Contribution of ID : [Jim's ID], Name : Jim) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 222.63 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 222.63 Td (Employer Recruitment & Payroll UI:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 241.72 222.63 Td (Built employer/dashboard.php \(hiring fill-rate KPIs and job) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 208.43 Td (summary\), employer/jobs.php \(job posting creation, dynamic skill prerequisite add/remove controls, status) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 194.23 Td (toggle\), employer/applicants.php \(job filter, interview datetime-local scheduling, scoring, and stage) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 180.03 Td (transitions\), and employer/payroll.php \(monthly salary disbursement form and history ledger\).) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 162.63 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 162.63 Td (Beneficiary Career & Payroll UI:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 224.14 162.63 Td (Built beneficiary/jobs.php \(verified skill-matched job discovery, 1-click) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 148.43 Td (application, and application status tracker\) and beneficiary/payroll.php \(monthly salary slips detailing) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 134.23 Td (automatic loan deductions and savings credits\).) Tj ET
+Q
+q
+0.450 0.450 0.520 rg
+BT /F3 9.20 Tf 62.00 117.63 Td ([Attach screenshots of Employer Job Postings, Interview Pipeline, Employer Payroll, and Beneficiary Matched Jobs here]) Tj ET
+Q
+q
+0.150 0.150 0.180 rg
+BT /F1 10.50 Tf 295.01 27.60 Td (9) Tj ET
+Q
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 22 0 R >>
+endobj
+24 0 obj
+<< /Length 6512 >>
+stream
+q
+0.060 0.060 0.080 rg
+BT /F2 14.00 Tf 230.56 766.69 Td (Backend Development) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 743.49 Td (The backend is implemented using PHP 8+ on XAMPP Apache connected to a MariaDB/MySQL \(InnoDB\)) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 728.69 Td (relational database via MySQLi \(config/db.php\). Security is enforced through parameterized prepared) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 713.89 Td (statements \(prepare + bind_param\), bcrypt password hashing \(password_hash / password_verify\), session ID) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 699.09 Td (regeneration, and centralized role guards in includes/auth_check.php.) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 676.29 Td (To guarantee strong data integrity directly at the RDBMS layer, core business rules are implemented in) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 661.49 Td (02_logic.sql using 3 SQL Views \(v_savings_overview, v_skill_matched_jobs, v_branch_report\), 4 Triggers) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 646.69 Td (\(trg_check_kyc_before_loan, trg_check_kyc_before_application, trg_validate_guarantor_and_lock,) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 631.89 Td (trg_auto_close_job_on_hire\), and 4 ACID-transactional Stored Procedures \(sp_approve_and_disburse_loan,) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 617.09 Td (sp_record_installment_payment, sp_apply_late_fines, sp_disburse_payroll\).) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 11.50 Tf 62.00 583.49 Td (Contribution of ID : [Shishir's ID], Name : Shishir) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 567.03 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 567.03 Td (Schema, Logic & Seed Scripts:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 212.56 567.03 Td (Authored schema.sql \(20 InnoDB tables with PKs, FKs, UNIQUE, and) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 552.83 Td (CHECK constraints\), 02_logic.sql \(all 3 views, 4 triggers, and 4 transactional stored procedures\), and) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 538.63 Td (03_seed.sql \(4 branches, 26 users, 4 lending groups, 6 loans, 10 skills, 7 jobs, 9 applications, and 3 payroll) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 524.43 Td (runs\).) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 507.03 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 507.03 Td (Auth, Verification & Reports Backend:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 249.95 507.03 Td (Built config/db.php, includes/auth_check.php, single-query) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 492.83 Td (disjoint-subtype role detection in auth/login.php \(LEFT JOIN + CASE\), atomic multi-table registration) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 478.63 Td (transactions in auth/register.php, branch-scoped NID/skill verification updates in officer/dashboard.php,) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 464.43 Td (composite-PK duplicate handling in beneficiary/skills.php, transactional expense deduction in) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 450.23 Td (admin/expenses.php, and analytical GROUP BY / 5-table JOIN queries in admin/reports.php.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 11.50 Tf 62.00 421.79 Td (Contribution of ID : [Lagno's ID], Name : Lagno) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 405.33 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 405.33 Td (Peer Lending & Collateral Backend:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 238.34 405.33 Td (Implemented peer group queries, eligible co-guarantor filtering, loan) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 391.13 Td (application insertion, and trigger-enforced 10% collateral locking in beneficiary/loans.php, along with) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 376.93 Td (transactional deposits/withdrawals respecting LockedAmount <= Current_Balance and filtered transaction) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 362.73 Td (history in beneficiary/savings.php.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 345.33 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 345.33 Td (Loan Disbursement, Payments & Fines Backend:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 292.75 345.33 Td (Implemented CALL sp_approve_and_disburse_loan\(?, ?\)) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 331.13 Td (with borrower LIKE search in admin/loans.php, and CALL sp_record_installment_payment\(...\), CALL) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 316.93 Td (sp_apply_late_fines\(...\), status filtering, and a NOT EXISTS query for borrowers without overdue installments) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 302.73 Td (in admin/installments.php.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 11.50 Tf 62.00 274.29 Td (Contribution of ID : [Jim's ID], Name : Jim) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 257.83 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 257.83 Td (Skill-Matched Jobs & Seat Limits Backend:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 269.81 257.83 Td (Implemented job creation, composite-PK JOB_SKILL) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 243.63 Td (add/remove queries, and open/close status toggling in employer/jobs.php, plus relational-division job) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 229.43 Td (matching via v_skill_matched_jobs \(with GROUP_CONCAT\) and duplicate-application catching \(MySQL) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 215.23 Td (error 1062\) in beneficiary/jobs.php.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 197.83 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 197.83 Td (Hiring Pipeline & Salary-Linked Payroll Backend:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 299.86 197.83 Td (Implemented interview scheduling, scoring, and stage) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 183.63 Td (updates triggering trg_auto_close_job_on_hire in employer/applicants.php, and automated salary-linked loan) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 169.43 Td (repayment + savings credit via CALL sp_disburse_payroll\(...\) in employer/payroll.php and) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 155.23 Td (beneficiary/payroll.php.) Tj ET
+Q
+q
+0.150 0.150 0.180 rg
+BT /F1 10.50 Tf 292.39 27.60 Td (10) Tj ET
+Q
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 24 0 R >>
+endobj
+26 0 obj
+<< /Length 4425 >>
+stream
+q
+0.060 0.060 0.080 rg
+BT /F2 14.00 Tf 225.32 766.69 Td (Source Code Repository) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 743.49 Td (The complete, publicly accessible source code, SQL scripts, and seeded user directory are hosted on GitHub:) Tj ET
+Q
+q
+0.140 0.240 0.620 rg
+BT /F4 10.50 Tf 62.00 720.69 Td (GitHub Repository URL:  https://github.com/Ravenclaw1698/CSE370-Project) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 67.00 698.13 Td (-) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 10.20 Tf 76.00 698.13 Td (Local Setup:) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 133.80 698.13 Td (Clone into C:\\xampp\\htdocs\\CSE370-Project, start Apache and MySQL in XAMPP, open) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 683.93 Td (phpMyAdmin, and import schema.sql -> 02_logic.sql -> 03_seed.sql in exact order. Demo password for all 26) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F1 10.20 Tf 76.00 669.73 Td (seeded accounts is 'password' \(full directory included in Seed_Users_Directory.pdf\).) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 14.00 Tf 264.19 639.29 Td (Conclusion) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 616.09 Td (The NGO-Microfinance & Skill-Based Employment Portal \(Uddog Portal\) demonstrates how a well-structured) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 601.29 Td (relational database can unify microcredit financing and skill-verified employment on one reliable platform. By) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 586.49 Td (transforming an EER diagram with disjoint specialization, weak entities, multivalued attributes, and associative) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 571.69 Td (relationships into 20 normalized InnoDB tables - and enforcing key constraints through triggers, transactional) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 556.89 Td (stored procedures, and SQL views - the application guarantees end-to-end financial and operational integrity) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 542.09 Td (across all four stakeholder roles.) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 519.29 Td (Through this CSE370 project, our team gained hands-on experience in relational modeling, 1NF/2NF/3NF) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 504.49 Td (normalization, SQL injection defense via prepared statements, ACID transaction management, collaborative Git) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 489.69 Td (workflows, and modern responsive web design. Future enhancements can include scheduled daily cron jobs for) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 474.89 Td (automatic overdue fine checks, mobile financial service integration \(e.g., bKash/Nagad\) for real disbursements,) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 10.50 Tf 62.00 460.09 Td (SMS installment reminders, and exportable PDF audit statements.) Tj ET
+Q
+q
+0.060 0.060 0.080 rg
+BT /F2 14.00 Tf 264.99 424.49 Td (References) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 9.80 Tf 62.00 401.85 Td (1. Elmasri, R., & Navathe, S. B. \(2016\). Fundamentals of Database Systems \(7th ed.\). Pearson Education.) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 9.80 Tf 62.00 383.75 Td (2. Silberschatz, A., Korth, H. F., & Sudarshan, S. \(2020\). Database System Concepts \(7th ed.\). McGraw-Hill) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 9.80 Tf 62.00 370.15 Td (Education.) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 9.80 Tf 62.00 352.05 Td (3. MariaDB Foundation. MariaDB Server Documentation: Views, Triggers, Stored Procedures, and InnoDB) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 9.80 Tf 62.00 338.45 Td (Transactions. https://mariadb.com/kb/en/documentation/) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 9.80 Tf 62.00 320.35 Td (4. The PHP Group. PHP Manual: MySQL Improved Extension \(mysqli\) and Password Hashing API.) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 9.80 Tf 62.00 306.75 Td (https://www.php.net/manual/en/book.mysqli.php) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 9.80 Tf 62.00 288.65 Td (5. Apache Friends. XAMPP Cross-Platform Local Web Server Stack. https://www.apachefriends.org/) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 9.80 Tf 62.00 270.55 Td (6. Department of Computer Science and Engineering, BRAC University. CSE370: Database Systems Lecture Notes &) Tj ET
+Q
+q
+0.080 0.080 0.100 rg
+BT /F1 9.80 Tf 62.00 256.95 Td (Lab Materials, Fall 2026.) Tj ET
+Q
+q
+0.150 0.150 0.180 rg
+BT /F1 10.50 Tf 292.39 27.60 Td (11) Tj ET
+Q
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 26 0 R >>
+endobj
+28 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 29
+0000000000 65535 f 
+0000000009 00000 n 
+0000000108 00000 n 
+0000000206 00000 n 
+0000000306 00000 n 
+0000000401 00000 n 
+0000000530 00000 n 
+0000004770 00000 n 
+0000004932 00000 n 
+0000010316 00000 n 
+0000010478 00000 n 
+0000016511 00000 n 
+0000016675 00000 n 
+0000022339 00000 n 
+0000022503 00000 n 
+0000025509 00000 n 
+0000025673 00000 n 
+0000033594 00000 n 
+0000033758 00000 n 
+0000040073 00000 n 
+0000040237 00000 n 
+0000044054 00000 n 
+0000044218 00000 n 
+0000051341 00000 n 
+0000051505 00000 n 
+0000058070 00000 n 
+0000058234 00000 n 
+0000062712 00000 n 
+0000062876 00000 n 
+trailer
+<< /Size 29 /Root 28 0 R >>
+startxref
+62926
+%%EOF
