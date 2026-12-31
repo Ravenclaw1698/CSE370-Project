@@ -98,6 +98,51 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
+    if ($action == "leave_group") {
+        if (empty($profile["GroupID"])) {
+            $error = "You are not currently in any lending group.";
+        } else {
+            // Check if user has any active or pending loan
+            $stmtOwn = $conn->prepare("
+                SELECT COUNT(*) AS cnt
+                FROM LOAN
+                WHERE BeneficiaryUserID = ? AND LoanStatus IN ('Pending', 'Approved', 'Disbursed')
+            ");
+            $stmtOwn->bind_param("i", $userId);
+            $stmtOwn->execute();
+            $ownActive = (int)$stmtOwn->get_result()->fetch_assoc()["cnt"];
+
+            // Check if user is co-guaranteeing any active or pending peer loan
+            $stmtGuar = $conn->prepare("
+                SELECT COUNT(*) AS cnt
+                FROM LOAN_GUARANTOR lg
+                JOIN LOAN l ON lg.LoanID = l.LoanID
+                WHERE lg.Guarantor_BeneficiaryID = ?
+                  AND l.LoanStatus IN ('Pending', 'Approved', 'Disbursed')
+            ");
+            $stmtGuar->bind_param("i", $userId);
+            $stmtGuar->execute();
+            $guarActive = (int)$stmtGuar->get_result()->fetch_assoc()["cnt"];
+
+            if ($ownActive > 0) {
+                $error = "You cannot leave your lending group while you have a Pending or Disbursed loan.";
+            } elseif ($guarActive > 0) {
+                $error = "You cannot leave your lending group while co-guaranteeing an active or pending peer loan.";
+            } else {
+                $stmtLeave = $conn->prepare("
+                    UPDATE BENEFICIARY
+                    SET GroupID = NULL, JoinedDate = NULL
+                    WHERE UserID = ?
+                ");
+                $stmtLeave->bind_param("i", $userId);
+                $stmtLeave->execute();
+
+                header("Location: loans.php?msg=group_left");
+                exit;
+            }
+        }
+    }
+
     if ($action == "apply_loan") {
         $branchId = $profile["BranchID"];
         $principal = (float)($_POST["principal_amount"] ?? 0);
@@ -168,6 +213,8 @@ if (($_GET["msg"] ?? "") === "group_created") {
     $success = "Lending group created and you have been added as its first member!";
 } elseif (($_GET["msg"] ?? "") === "group_joined") {
     $success = "You have successfully joined the lending group!";
+} elseif (($_GET["msg"] ?? "") === "group_left") {
+    $success = "You have left your lending group. You can now create or join another group.";
 }
 
 $branchGroups = [];
@@ -335,10 +382,16 @@ render_app_start(
             </section>
         <?php endif; ?>
     <?php else: ?>
-        <p>
-            Group: <b><?= htmlspecialchars($profile["GroupName"]) ?></b>
-            | Status: <b><?= htmlspecialchars($profile["Group_Status"]) ?></b>
-        </p>
+        <div class="item-row" style="padding:12px 16px;">
+            <div>
+                Group: <b><?= htmlspecialchars($profile["GroupName"]) ?></b>
+                &nbsp;|&nbsp; Status: <span data-status-pill><?= htmlspecialchars($profile["Group_Status"]) ?></span>
+            </div>
+            <form method="POST" style="margin:0;" onsubmit="return confirm('Are you sure you want to leave this lending group?');">
+                <input type="hidden" name="action" value="leave_group">
+                <button type="submit" class="btn btn-danger btn-sm">Leave Group</button>
+            </form>
+        </div>
         <table border="1" cellpadding="6" cellspacing="0">
             <tr>
                 <th>User ID</th>
