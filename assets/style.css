@@ -725,17 +725,40 @@ label {
   overflow: hidden;
   border-radius: 22px;
   border: 1px solid var(--border);
-  background: var(--panel);
+  background-color: var(--panel);
+  background-image: url("images/brand-panel-bg.jpg");
+  background-image: image-set(
+    url("images/brand-panel-bg.webp") type("image/webp") 1x,
+    url("images/brand-panel-bg.jpg") type("image/jpeg") 1x
+  );
+  background-size: cover;
+  background-position: center 22%;
   padding: 38px 40px;
   box-shadow: var(--shadow-lg);
+}
+
+/* Black 0.5 overlay so the photo shows cleanly while text stays legible */
+.brand-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.brand-panel > * {
+  position: relative;
+  z-index: 1;
 }
 
 .brand-panel .dot-grid {
   position: absolute;
   inset: 0;
-  opacity: 0.72;
+  z-index: 0;
+  opacity: 0.28;
   pointer-events: none;
-  background-image: radial-gradient(var(--border-strong) 1px, transparent 1.25px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1.25px);
   background-size: 18px 18px;
   -webkit-mask-image: radial-gradient(ellipse 82% 72% at 60% 45%, #000 22%, transparent 82%);
   mask-image: radial-gradient(ellipse 82% 72% at 60% 45%, #000 22%, transparent 82%);
@@ -743,6 +766,7 @@ label {
 
 .brand-panel .panel-glow {
   position: absolute;
+  z-index: 0;
   right: -90px;
   top: 60px;
   width: 400px;
@@ -769,11 +793,7 @@ label {
 }
 
 .panel-preview-stack {
-  position: relative;
-  margin: 26px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: none;
 }
 
 .preview-card {
@@ -888,6 +908,47 @@ label {
   color: var(--text-soft);
   width: 48px;
   flex-shrink: 0;
+}
+
+.brand-panel .preview-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+}
+
+[data-theme="dark"] .brand-panel .preview-card {
+  background: rgba(17, 17, 20, 0.86);
+}
+
+.brand-panel .quote-block {
+  position: relative;
+  margin: 0;
+  max-width: 460px;
+  color: #ffffff;
+}
+
+.brand-panel .quote-block blockquote {
+  margin: 12px 0 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
+.brand-panel .quote-block figcaption {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-panel .quote-block figcaption div > div:first-child {
+  color: #ffffff !important;
+}
+
+.brand-panel .quote-block figcaption div > div:last-child {
+  color: rgba(255, 255, 255, 0.78) !important;
 }
 
 .quote-block {
