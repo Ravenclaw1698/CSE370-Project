@@ -322,7 +322,7 @@ render_app_start(
             <div class="kpi-label"><span>Available Balance</span></div>
             <div class="kpi-value">৳<?= number_format((float)($savings["Available_Balance"] ?? 0), 2) ?></div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card loan-balance">
             <div class="kpi-label"><span>Remaining Loan Balance</span></div>
             <div class="kpi-value">৳<?= number_format($totalRemainingLoan, 2) ?></div>
             <div class="kpi-sub">Total unpaid across active loans</div>

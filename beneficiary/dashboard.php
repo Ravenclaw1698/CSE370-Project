@@ -82,7 +82,7 @@ render_app_start(
         <div class="kpi-value">৳<?= number_format($availBal, 2) ?></div>
         <div class="kpi-sub">Ready for withdrawal or peer lock</div>
     </div>
-    <div class="kpi-card">
+    <div class="kpi-card loan-balance">
         <div class="kpi-label"><span>Remaining Loan Balance</span></div>
         <div class="kpi-value">৳<?= number_format($loanRemaining, 2) ?></div>
         <?php if ((int)($loanSummary["ActiveLoanCount"] ?? 0) > 0): ?>
