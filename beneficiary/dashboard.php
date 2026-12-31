@@ -23,6 +23,28 @@ $stmt3->bind_param("i", $userId);
 $stmt3->execute();
 $jobs = $stmt3->get_result();
 
+// Active loan balance summary
+$stmtLoan = $conn->prepare("
+    SELECT
+        COUNT(DISTINCT l.LoanID) AS ActiveLoanCount,
+        COALESCE(SUM(i.PrincipalDue + i.InterestDue + i.LatePenalty), 0) AS TotalPayable,
+        COALESCE(SUM(i.AmountPaid), 0) AS TotalPaid,
+        COALESCE(SUM(GREATEST(0, (i.PrincipalDue + i.InterestDue + i.LatePenalty) - i.AmountPaid)), 0) AS RemainingBalance,
+        COALESCE(SUM(CASE WHEN i.Payment_Status = 'Paid' THEN 1 ELSE 0 END), 0) AS PaidInstallments,
+        COUNT(i.InstallmentNo) AS TotalInstallments
+    FROM LOAN l
+    LEFT JOIN INSTALLMENT i ON l.LoanID = i.LoanID
+    WHERE l.BeneficiaryUserID = ? AND l.LoanStatus = 'Disbursed'
+");
+$stmtLoan->bind_param("i", $userId);
+$stmtLoan->execute();
+$loanSummary = $stmtLoan->get_result()->fetch_assoc();
+
+$loanPayable   = (float)($loanSummary["TotalPayable"] ?? 0);
+$loanPaid      = (float)($loanSummary["TotalPaid"] ?? 0);
+$loanRemaining = (float)($loanSummary["RemainingBalance"] ?? 0);
+$loanRepaidPct = $loanPayable > 0 ? round(($loanPaid / $loanPayable) * 100, 1) : 0;
+
 $totalBal = (float)($savings["Current_Balance"] ?? 0);
 $lockedBal = (float)($savings["LockedAmount"] ?? 0);
 $availBal = (float)($savings["Available_Balance"] ?? 0);
@@ -59,6 +81,18 @@ render_app_start(
         <div class="kpi-label"><span>Available Balance</span></div>
         <div class="kpi-value">৳<?= number_format($availBal, 2) ?></div>
         <div class="kpi-sub">Ready for withdrawal or peer lock</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label"><span>Remaining Loan Balance</span></div>
+        <div class="kpi-value">৳<?= number_format($loanRemaining, 2) ?></div>
+        <?php if ((int)($loanSummary["ActiveLoanCount"] ?? 0) > 0): ?>
+            <div class="progress-track">
+                <div class="progress-fill" style="width:<?= min(100, max(0, $loanRepaidPct)) ?>%;background:var(--success-dot);"></div>
+            </div>
+            <div class="kpi-sub">৳<?= number_format($loanPaid, 2) ?> paid · <?= (int)$loanSummary["PaidInstallments"] ?>/<?= (int)$loanSummary["TotalInstallments"] ?> installments</div>
+        <?php else: ?>
+            <div class="kpi-sub">No active disbursed loans</div>
+        <?php endif; ?>
     </div>
     <div class="kpi-card">
         <div class="kpi-label"><span>Matched Open Jobs</span></div>

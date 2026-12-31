@@ -222,17 +222,24 @@ if (!empty($profile["GroupID"])) {
 $stmtLoans = $conn->prepare("
     SELECT l.LoanID, l.PrincipalAmount, l.InterestRate, l.Tenure_Weeks,
            l.Purpose, l.LoanStatus, l.AppliedDate,
-           COUNT(lg.Guarantor_BeneficiaryID) AS GuarantorCount
+           (SELECT COUNT(*) FROM LOAN_GUARANTOR lg WHERE lg.LoanID = l.LoanID) AS GuarantorCount,
+           (SELECT COALESCE(SUM(i.PrincipalDue + i.InterestDue + i.LatePenalty), 0) FROM INSTALLMENT i WHERE i.LoanID = l.LoanID) AS TotalPayable,
+           (SELECT COALESCE(SUM(i.AmountPaid), 0) FROM INSTALLMENT i WHERE i.LoanID = l.LoanID) AS TotalPaid,
+           (SELECT COALESCE(SUM(GREATEST(0, (i.PrincipalDue + i.InterestDue + i.LatePenalty) - i.AmountPaid)), 0) FROM INSTALLMENT i WHERE i.LoanID = l.LoanID) AS RemainingBalance
     FROM LOAN l
-    LEFT JOIN LOAN_GUARANTOR lg ON l.LoanID = lg.LoanID
     WHERE l.BeneficiaryUserID = ?
-    GROUP BY l.LoanID, l.PrincipalAmount, l.InterestRate, l.Tenure_Weeks,
-             l.Purpose, l.LoanStatus, l.AppliedDate
     ORDER BY l.LoanID DESC
 ");
 $stmtLoans->bind_param("i", $userId);
 $stmtLoans->execute();
-$loans = $stmtLoans->get_result();
+$loanRows = $stmtLoans->get_result()->fetch_all(MYSQLI_ASSOC);
+
+$totalRemainingLoan = 0.0;
+foreach ($loanRows as $lr) {
+    if ($lr["LoanStatus"] === "Disbursed") {
+        $totalRemainingLoan += (float)$lr["RemainingBalance"];
+    }
+}
 
 $stmtGuarantors = $conn->prepare("
     SELECT u.FirstName, u.LastName
@@ -267,6 +274,11 @@ render_app_start(
         <div class="kpi-card">
             <div class="kpi-label"><span>Available Balance</span></div>
             <div class="kpi-value">৳<?= number_format((float)($savings["Available_Balance"] ?? 0), 2) ?></div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label"><span>Remaining Loan Balance</span></div>
+            <div class="kpi-value">৳<?= number_format($totalRemainingLoan, 2) ?></div>
+            <div class="kpi-sub">Total unpaid across active loans</div>
         </div>
     </section>
 
@@ -374,18 +386,34 @@ render_app_start(
             <th>Weeks</th>
             <th>Purpose</th>
             <th>Status</th>
+            <th>Paid / Total</th>
+            <th>Remaining Balance</th>
             <th>Applied Date</th>
             <th>Guarantors (Min 2 for Approval)</th>
             <th>Add Co-Guarantor</th>
         </tr>
-        <?php while ($loan = $loans->fetch_assoc()): ?>
+        <?php foreach ($loanRows as $loan): ?>
             <tr>
                 <td><?= $loan["LoanID"] ?></td>
-                <td><?= $loan["PrincipalAmount"] ?></td>
+                <td><?= number_format((float)$loan["PrincipalAmount"], 2) ?></td>
                 <td><?= $loan["InterestRate"] ?></td>
                 <td><?= $loan["Tenure_Weeks"] ?></td>
                 <td><?= htmlspecialchars($loan["Purpose"]) ?></td>
                 <td><b><?= htmlspecialchars($loan["LoanStatus"]) ?></b></td>
+                <td class="tabular">
+                    <?php if ((float)$loan["TotalPayable"] > 0): ?>
+                        ৳<?= number_format((float)$loan["TotalPaid"], 2) ?> / ৳<?= number_format((float)$loan["TotalPayable"], 2) ?>
+                    <?php else: ?>
+                        —
+                    <?php endif; ?>
+                </td>
+                <td class="tabular">
+                    <?php if ((float)$loan["TotalPayable"] > 0): ?>
+                        <strong>৳<?= number_format((float)$loan["RemainingBalance"], 2) ?></strong>
+                    <?php else: ?>
+                        —
+                    <?php endif; ?>
+                </td>
                 <td><?= htmlspecialchars($loan["AppliedDate"]) ?></td>
                 <td>
                     <?= $loan["GuarantorCount"] ?>
@@ -426,7 +454,7 @@ render_app_start(
                     <?php endif; ?>
                 </td>
             </tr>
-        <?php endwhile; ?>
+        <?php endforeach; ?>
     </table>
 </div>
 <?php render_app_end(); ?>

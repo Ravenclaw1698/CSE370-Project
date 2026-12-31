@@ -223,6 +223,13 @@ input[type="submit"] {
   white-space: nowrap;
 }
 
+.btn svg,
+button svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
 .btn:hover,
 button:hover,
 input[type="submit"]:hover {
