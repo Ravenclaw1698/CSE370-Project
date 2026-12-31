@@ -82,7 +82,7 @@ try {
                     <path d="M2.5 11.5 8 3l2.2 3.6L13.5 5 10 12.5 7.6 9.4 2.5 11.5Z"/>
                 </svg>
             </span>
-            <span>Uddog Portal</span>
+            <span>Uddog</span>
         </a>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle>

@@ -171,7 +171,7 @@ function render_app_start(string $title, string $subtitle = "", string $activeKe
                 <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
                 <a href="../index.php" class="brand-link">
                     <span class="brand-mark"><?= portal_svg_icon("brand") ?></span>
-                    <span>Uddog Portal</span>
+                    <span>Uddog</span>
                 </a>
             </div>
         </div>
