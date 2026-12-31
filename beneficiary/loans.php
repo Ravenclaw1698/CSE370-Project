@@ -24,6 +24,80 @@ if (!$profile) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $action = $_POST["action"] ?? "";
 
+    if ($action == "create_group") {
+        $groupName = trim($_POST["group_name"] ?? "");
+
+        if ($profile["KYC_Status"] !== "Verified") {
+            $error = "Your National ID (KYC) must be Verified by a Field Officer before creating a lending group.";
+        } elseif (!empty($profile["GroupID"])) {
+            $error = "You already belong to a lending group.";
+        } elseif ($groupName === "") {
+            $error = "Please enter a valid lending group name.";
+        } else {
+            try {
+                $conn->begin_transaction();
+
+                $stmtNewG = $conn->prepare("
+                    INSERT INTO LENDING_GROUP (BranchID, GroupName, FormedDate, Group_Status)
+                    VALUES (?, ?, CURDATE(), 'Active')
+                ");
+                $stmtNewG->bind_param("is", $profile["BranchID"], $groupName);
+                $stmtNewG->execute();
+                $newGroupId = $conn->insert_id;
+
+                $stmtJoin = $conn->prepare("
+                    UPDATE BENEFICIARY
+                    SET GroupID = ?, JoinedDate = CURDATE()
+                    WHERE UserID = ?
+                ");
+                $stmtJoin->bind_param("ii", $newGroupId, $userId);
+                $stmtJoin->execute();
+
+                $conn->commit();
+                header("Location: loans.php?msg=group_created");
+                exit;
+            } catch (mysqli_sql_exception $e) {
+                $conn->rollback();
+                $error = "Could not create lending group: " . $e->getMessage();
+            }
+        }
+    }
+
+    if ($action == "join_group") {
+        $joinGroupId = (int)($_POST["group_id"] ?? 0);
+
+        if ($profile["KYC_Status"] !== "Verified") {
+            $error = "Your National ID (KYC) must be Verified by a Field Officer before joining a lending group.";
+        } elseif (!empty($profile["GroupID"])) {
+            $error = "You already belong to a lending group.";
+        } elseif ($joinGroupId <= 0) {
+            $error = "Please select an active lending group to join.";
+        } else {
+            $stmtChkG = $conn->prepare("
+                SELECT GroupID
+                FROM LENDING_GROUP
+                WHERE GroupID = ? AND BranchID = ? AND Group_Status = 'Active'
+            ");
+            $stmtChkG->bind_param("ii", $joinGroupId, $profile["BranchID"]);
+            $stmtChkG->execute();
+
+            if ($stmtChkG->get_result()->num_rows === 0) {
+                $error = "Selected lending group is not active in your branch.";
+            } else {
+                $stmtJoin = $conn->prepare("
+                    UPDATE BENEFICIARY
+                    SET GroupID = ?, JoinedDate = CURDATE()
+                    WHERE UserID = ?
+                ");
+                $stmtJoin->bind_param("ii", $joinGroupId, $userId);
+                $stmtJoin->execute();
+
+                header("Location: loans.php?msg=group_joined");
+                exit;
+            }
+        }
+    }
+
     if ($action == "apply_loan") {
         $branchId = $profile["BranchID"];
         $principal = (float)($_POST["principal_amount"] ?? 0);
@@ -88,6 +162,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
         }
     }
+}
+
+if (($_GET["msg"] ?? "") === "group_created") {
+    $success = "Lending group created and you have been added as its first member!";
+} elseif (($_GET["msg"] ?? "") === "group_joined") {
+    $success = "You have successfully joined the lending group!";
+}
+
+$branchGroups = [];
+if (empty($profile["GroupID"])) {
+    $stmtBranchGroups = $conn->prepare("
+        SELECT g.GroupID, g.GroupName, COUNT(b.UserID) AS MemberCount
+        FROM LENDING_GROUP g
+        LEFT JOIN BENEFICIARY b ON g.GroupID = b.GroupID
+        WHERE g.BranchID = ? AND g.Group_Status = 'Active'
+        GROUP BY g.GroupID, g.GroupName
+        ORDER BY g.GroupName ASC
+    ");
+    $stmtBranchGroups->bind_param("i", $profile["BranchID"]);
+    $stmtBranchGroups->execute();
+    $branchGroups = $stmtBranchGroups->get_result()->fetch_all(MYSQLI_ASSOC);
 }
 
 $stmtSavings = $conn->prepare("
@@ -177,7 +272,56 @@ render_app_start(
 
     <h2>My Lending Group</h2>
     <?php if (empty($profile["GroupID"])): ?>
-        <p>You are not assigned to a lending group yet.</p>
+        <?php if ($profile["KYC_Status"] !== "Verified"): ?>
+            <div class="alert alert-error">
+                <span>You are not in a lending group yet. Your National ID (KYC) must be <b>Verified</b> by a Field Officer before you can create or join a lending group.</span>
+            </div>
+        <?php else: ?>
+            <section class="two-col-grid">
+                <div class="bento-card">
+                    <div class="bento-card-head">
+                        <div>
+                            <h3>Create a New Lending Group</h3>
+                            <p class="bento-card-desc">Start a new local peer lending group in your branch.</p>
+                        </div>
+                    </div>
+                    <form method="POST" class="form-inline">
+                        <input type="hidden" name="action" value="create_group">
+                        <label>Group Name
+                            <input type="text" name="group_name" maxlength="100" placeholder="e.g., Uttara Ekota Samity" required>
+                        </label>
+                        <button type="submit" class="btn">Create Group</button>
+                    </form>
+                </div>
+
+                <div class="bento-card">
+                    <div class="bento-card-head">
+                        <div>
+                            <h3>Join an Existing Group</h3>
+                            <p class="bento-card-desc">Join an active lending group in your branch to share peer guarantees.</p>
+                        </div>
+                    </div>
+                    <?php if (empty($branchGroups)): ?>
+                        <p>No active groups in your branch yet — create the first one on the left!</p>
+                    <?php else: ?>
+                        <form method="POST" class="form-inline">
+                            <input type="hidden" name="action" value="join_group">
+                            <label>Active Branch Groups
+                                <select name="group_id" required>
+                                    <option value="">-- Select group --</option>
+                                    <?php foreach ($branchGroups as $bg): ?>
+                                        <option value="<?= (int)$bg["GroupID"] ?>">
+                                            <?= htmlspecialchars($bg["GroupName"]) ?> (<?= (int)$bg["MemberCount"] ?> members)
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </label>
+                            <button type="submit" class="btn btn-secondary">Join Group</button>
+                        </form>
+                    <?php endif; ?>
+                </div>
+            </section>
+        <?php endif; ?>
     <?php else: ?>
         <p>
             Group: <b><?= htmlspecialchars($profile["GroupName"]) ?></b>
